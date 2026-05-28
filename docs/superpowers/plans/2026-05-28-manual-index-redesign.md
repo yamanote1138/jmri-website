@@ -1,0 +1,754 @@
+# Manual Index Page Redesign Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Redesign `help/en/manual/index.shtml` to match the homepage's visual theme — purple/gold palette, Tailwind CDN, purple hero, manual link cards replacing the version table, and sidebar/footer matching the homepage.
+
+**Architecture:** Same pattern as the already-completed `Acknowledgements.shtml` redesign: remove `Style.shtml` (which loads `default.css`), inline a self-contained `<head>` with Tailwind CDN + Font Awesome + all required CSS, use a `display:flex` wrapper containing the sidebar SSI include and a `<main>` element, no `#mBody`/`#mainContent`/`#side` fixed-position structure. The existing `Header.shtml`, `Sidebar.shtml`, and `Footer.shtml` SSI includes are kept.
+
+**Tech Stack:** HTML, inline CSS, Tailwind CDN (JIT via `<script src="https://cdn.tailwindcss.com">`), Font Awesome 4.7, Apache SSI (`.shtml`). No build step — Docker dev server at `localhost:8080` serves pages live. All changes are in the JMRI/JMRI repo worktree at `/Users/spitfire/Projects/JMRI/.claude/worktrees/site-facelift`.
+
+---
+
+## Reference: Established Patterns
+
+Before starting, read `help/en/Acknowledgements.shtml` in the worktree as the reference implementation. Every structural and CSS pattern used here mirrors that file exactly.
+
+**Key paths:**
+- Worktree root: `/Users/spitfire/Projects/JMRI/.claude/worktrees/site-facelift`
+- File to rewrite: `help/en/manual/index.shtml`
+- Sidebar (keep as-is): `help/en/manual/Sidebar.shtml`
+- Footer (already updated): `help/en/parts/Footer.shtml`
+- Verify at: `http://localhost:8080/help/en/manual/index.shtml`
+
+**Design tokens (same as Acknowledgements and homepage):**
+- Primary purple: `#554FA0`
+- Dark purple: `#3c3880`
+- Gold: `#FFD700`
+- Slate: `#778899`
+- Body text: `#374151`
+- Border: `#e2e8f0`
+- Light purple: `#f1f0fa`
+
+---
+
+## Files
+
+| File | Action |
+|---|---|
+| `help/en/manual/index.shtml` | Full rewrite — head, layout, and content |
+| `help/en/manual/Sidebar.shtml` | No changes — sidebar CSS in the page handles it |
+
+---
+
+### Task 1: Replace `<head>` — ditch Style.shtml, add self-contained head with all CSS
+
+**Files:**
+- Modify: `help/en/manual/index.shtml:1-7`
+
+The existing `<head>` is just the title + `Style.shtml` include (which loads `default.css`). Replace it with a fully self-contained head containing Tailwind CDN, Font Awesome, and all CSS the page needs.
+
+- [ ] **Step 1: Replace the head block**
+
+Open `help/en/manual/index.shtml`. Replace everything from `<head>` through `</head>` (lines 1–7 in the original) with:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="generator" content="HTML Tidy for HTML5 for Apple macOS version 5.8.0">
+  <title>JMRI Manual: Index</title>
+  <meta name="author" content="Bob Jacobsen">
+  <meta name="keywords" content="java model railroad JMRI manual documentation decoderpro panelpro">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/images/jmri.ico" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/help.js"></script>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Verdana, sans-serif; font-size: 90%; color: #1e293b; }
+    a:link { color: #554FA0; }
+    a:visited { color: #090051; }
+    a:hover { color: #7b74c8; }
+    .skipLink { position: absolute; left: -999px; width: 990px; }
+
+    /* Fixed nav bar — styles Header.shtml's markup */
+    #mainNav {
+      background: #554FA0;
+      color: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      overflow: visible;
+    }
+    .button {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    #mainNav a:link, #mainNav a:visited { color: white; text-decoration: none; }
+    .button:hover { background: rgba(255,255,255,0.12); border-radius: 6px; }
+    .inline { display: inline-flex; align-items: center; }
+    .xlarge { font-size: 1.3rem; }
+    #mainNav .floatRight { margin-left: auto; }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #3c3880;
+      min-width: 170px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      border-radius: 0 0 8px 8px;
+    }
+    .dropdown-menuitem {
+      display: block;
+      padding: 9px 16px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .dropdown-menuitem:hover { background: rgba(255,255,255,0.12); }
+    @media (max-width: 1024px) { #hor-nav { display: none; } }
+    @media (min-width: 1025px) { #drop-nav, #show-side { display: none; } }
+
+    /* Sidebar — matches homepage and Acknowledgements page */
+    #side {
+      position: sticky;
+      top: 64px;
+      width: 220px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid rgba(119,136,153,0.15);
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"],
+    #side > div#manual {
+      background: #554FA0;
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      margin: 0;
+    }
+    #side dl { padding: 0.25rem 0.75rem 0 0.75rem; margin: 0; }
+    #side dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.1rem 0;
+      padding: 0;
+      color: #554FA0;
+      border: none;
+    }
+    #side dt a, #side dt a:visited { color: #554FA0 !important; font-weight: 700; }
+    #side dd {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.45;
+      margin: 0 0 0.35rem 0;
+      padding: 0 0 0.45rem 0;
+      border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side h3 {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #778899 !important;
+      padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+      margin: 0 !important;
+      border: none !important;
+      background: none;
+    }
+    #side h4 {
+      font-size: 0.72rem !important;
+      color: #778899 !important;
+      font-weight: 600 !important;
+      padding: 0.35rem 0 0.1rem 0.4rem !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li { font-size: 0.74rem; padding: 0.12rem 0 0.12rem 0.3rem; border: none; color: #444; list-style: none; }
+    #side li a, #side li a:visited { color: #554FA0 !important; font-weight: normal; }
+    #side p { font-size: 0.72rem; color: #555; margin: 0.1rem 0 0.25rem 0; line-height: 1.4; }
+
+    /* Manual content styles */
+    .section-head {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #778899;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 28px 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .manual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .manual-card {
+      display: block;
+      padding: 14px 16px;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #554FA0;
+      border-radius: 8px;
+      text-decoration: none;
+      color: inherit;
+      background: #fff;
+    }
+    .manual-card:hover { box-shadow: 0 2px 12px rgba(85,79,160,0.12); border-left-color: #3c3880; }
+    .manual-card:visited { color: inherit; }
+    .manual-card-name { font-weight: 700; color: #554FA0; font-size: 0.88rem; }
+    .manual-card:visited .manual-card-name { color: #090051; }
+    .manual-card-ver { font-size: 0.7rem; color: #778899; margin-top: 3px; }
+    .legacy-group { margin-bottom: 18px; }
+    .legacy-ver {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #778899;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .legacy-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .legacy-link {
+      font-size: 0.78rem;
+      color: #554FA0;
+      text-decoration: none;
+      padding: 4px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      background: #fff;
+    }
+    .legacy-link:hover { background: #f1f0fa; }
+    .legacy-link:visited { color: #090051; }
+    .step-diagram { float: right; margin: 0 0 16px 20px; max-width: 280px; border-radius: 8px; }
+    @media (max-width: 600px) { .step-diagram { float: none; max-width: 100%; margin: 0 0 12px 0; } }
+    .req-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-top: 8px; }
+    .req-table th { background: #f1f0fa; color: #554FA0; font-weight: 700; padding: 6px 10px; text-align: left; border: 1px solid #e2e8f0; }
+    .req-table td { padding: 5px 10px; border: 1px solid #e2e8f0; color: #374151; }
+    .req-table tr:nth-child(even) td { background: #fafafa; }
+  </style>
+</head>
+```
+
+- [ ] **Step 2: Verify head renders correctly**
+
+```bash
+curl -s http://localhost:8080/help/en/manual/index.shtml | grep -E 'cdn.tailwindcss|font-awesome|manual-card|#mainNav'
+```
+
+Expected: all four strings present in output.
+
+- [ ] **Step 3: Commit**
+
+```bash
+cd /Users/spitfire/Projects/JMRI/.claude/worktrees/site-facelift
+git add help/en/manual/index.shtml
+git commit -m "manual index: replace Style.shtml with self-contained Tailwind head"
+```
+
+---
+
+### Task 2: Replace body layout structure
+
+**Files:**
+- Modify: `help/en/manual/index.shtml` — body opening tags
+
+Replace the old `#mBody` / `#mainContent` fixed-position structure with a flex wrapper + sidebar include + `<main>`. Identical pattern to Acknowledgements.
+
+- [ ] **Step 1: Replace the body wrapper**
+
+Find this block (immediately after `</head>`):
+
+```html
+<body>
+  <!--#include virtual="/help/en/parts/Header.shtml" -->
+
+  <div id="mBody">
+    <!--#include virtual="Sidebar.shtml" -->
+
+    <div id="mainContent">
+```
+
+Replace with:
+
+```html
+<body>
+  <!--#include virtual="/help/en/parts/Header.shtml" -->
+  <div style="display: flex; padding-top: 64px; min-height: calc(100vh - 64px);">
+    <!--#include virtual="Sidebar.shtml" -->
+    <main style="flex: 1; min-width: 0; padding: 32px 24px 48px;">
+```
+
+- [ ] **Step 2: Replace the closing tags**
+
+Find this block at the bottom of the file:
+
+```html
+      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+    </div>
+    <!-- closes #mainContent-->
+  </div>
+  <!-- closes #mBody-->
+  <script src="/js/help.js"></script>
+</body>
+</html>
+```
+
+Replace with:
+
+```html
+      <!--#include virtual="/help/en/parts/Footer.shtml" -->
+    </main>
+  </div>
+</body>
+</html>
+```
+
+- [ ] **Step 3: Verify layout structure**
+
+```bash
+curl -s http://localhost:8080/help/en/manual/index.shtml | grep -E 'display: flex|<main|</main>|id="side"'
+```
+
+Expected output includes:
+- `display: flex; padding-top: 64px`
+- `<main style="flex:`
+- `id="side"` (from the sidebar include)
+- `</main>`
+
+- [ ] **Step 4: Commit**
+
+```bash
+cd /Users/spitfire/Projects/JMRI/.claude/worktrees/site-facelift
+git add help/en/manual/index.shtml
+git commit -m "manual index: replace fixed-position layout with flex sidebar+main"
+```
+
+---
+
+### Task 3: Add purple hero banner
+
+**Files:**
+- Modify: `help/en/manual/index.shtml` — replace `<h1 id="Top">JMRI® Manuals</h1>`
+
+Replace the bare `<h1>` with the purple gradient hero matching the Acknowledgements page.
+
+- [ ] **Step 1: Replace the h1 with the hero**
+
+Find:
+
+```html
+      <h1 id="Top">JMRI&reg; Manuals</h1>
+```
+
+Replace with:
+
+```html
+      <!-- Purple hero -->
+      <div style="background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px;">
+        <h1 style="color: white; font-size: 1.75rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; border: none; text-align: left;">JMRI&reg; Manuals</h1>
+        <p style="color: rgba(255,255,255,0.88); font-size: 0.88rem; margin: 0 0 20px; line-height: 1.65; max-width: 480px;">
+          Documentation for all JMRI applications and tools — current release and legacy versions.
+        </p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="/help/en/html/apps/DecoderPro/Tour.shtml"
+             style="border: 1.5px solid rgba(255,255,255,0.55); color: white; font-size: 0.78rem; padding: 6px 16px; border-radius: 8px; text-decoration: none; font-weight: 500; background: rgba(255,255,255,0.1);">DecoderPro tour &rarr;</a>
+          <a href="/help/en/html/apps/index.shtml"
+             style="background: #FFD700; color: #3c3880; font-size: 0.78rem; padding: 6px 16px; border-radius: 8px; text-decoration: none; font-weight: 700;">All applications</a>
+        </div>
+      </div>
+```
+
+- [ ] **Step 2: Verify hero renders**
+
+```bash
+curl -s http://localhost:8080/help/en/manual/index.shtml | grep 'linear-gradient.*554FA0'
+```
+
+Expected: the gradient line is present.
+
+- [ ] **Step 3: Commit**
+
+```bash
+cd /Users/spitfire/Projects/JMRI/.claude/worktrees/site-facelift
+git add help/en/manual/index.shtml
+git commit -m "manual index: add purple gradient hero banner"
+```
+
+---
+
+### Task 4: Replace manuals table with current-release card grid
+
+**Files:**
+- Modify: `help/en/manual/index.shtml` — replace the `<table>` block
+
+The existing table (lines ~18–137 in the original) lists current and legacy manuals in a 3-column `<table>`. Replace it with two sections: a prominent current-release card grid and a lighter legacy section.
+
+- [ ] **Step 1: Delete the entire `<table>…</table>` block and the `<h2>JMRI® Applications</h2>` heading that follows it, replacing with the new sections**
+
+Find the `<table>` opening through the end of the `JMRI® Applications` `<h2>` tag — specifically this block:
+
+```html
+      <table>
+        <tbody>
+          <tr>
+            <td>Version:<br></td>
+```
+
+...all the way through...
+
+```html
+      <h2>JMRI&reg; Applications</h2>
+```
+
+Replace that entire block with:
+
+```html
+      <p class="section-head">Current release — v4.x / v5.x</p>
+      <div class="manual-grid">
+        <a class="manual-card" href="../html/apps/DecoderPro/index.shtml">
+          <div class="manual-card-name">DecoderPro&reg;</div>
+          <div class="manual-card-ver">v4.x / v5.x &mdash; current</div>
+        </a>
+        <a class="manual-card" href="../html/apps/PanelPro/index.shtml">
+          <div class="manual-card-name">PanelPro&trade;</div>
+          <div class="manual-card-ver">v4.x / v5.x &mdash; current</div>
+        </a>
+        <a class="manual-card" href="../package/jmri/jmrit/operations/Operations.shtml">
+          <div class="manual-card-name">OperationsPro&trade;</div>
+          <div class="manual-card-ver">v4.x / v5.x &mdash; current</div>
+        </a>
+        <a class="manual-card" href="../package/jmri/jmrit/dispatcher/Dispatcher.shtml">
+          <div class="manual-card-name">DispatcherPro&trade;</div>
+          <div class="manual-card-ver">v4.x / v5.x &mdash; current</div>
+        </a>
+        <a class="manual-card" href="../html/setup/index.shtml">
+          <div class="manual-card-name">General Set Up</div>
+          <div class="manual-card-ver">v4.x / v5.x &mdash; current</div>
+        </a>
+      </div>
+
+      <p class="section-head">Legacy versions</p>
+      <div class="legacy-group">
+        <div class="legacy-ver">v3.10</div>
+        <div class="legacy-links">
+          <a class="legacy-link" href="DecoderPro3/index.shtml">DecoderPro3 v3.6</a>
+          <a class="legacy-link" href="DecoderPro/index.shtml">DecoderPro v3.6</a>
+          <a class="legacy-link" href="JMRI_OPS_UsersGuide/index.shtml">OperationsPro v3.6–3.10</a>
+        </div>
+      </div>
+      <div class="legacy-group">
+        <div class="legacy-ver">v2.14</div>
+        <div class="legacy-links">
+          <a class="legacy-link" href="https://jmri.org/manual/JMRI_2-14_manual/index.shtml">JMRI v2.14.1</a>
+          <a class="legacy-link" href="https://jmri.org/manual/DP3_2-14_manual/index.shtml">DecoderPro 3 v2.14</a>
+          <a class="legacy-link" href="https://jmri.org/manual/pdf/DP3_Man_2_14.pdf">PDF v2.14 (6.7MB) &darr;</a>
+        </div>
+      </div>
+
+      <p class="section-head">JMRI&reg; Applications</p>
+```
+
+- [ ] **Step 2: Verify cards and legacy section render**
+
+```bash
+curl -s http://localhost:8080/help/en/manual/index.shtml | grep -E 'manual-card|legacy-group|section-head' | head -10
+```
+
+Expected: multiple `manual-card`, `legacy-group`, and `section-head` occurrences.
+
+- [ ] **Step 3: Commit**
+
+```bash
+cd /Users/spitfire/Projects/JMRI/.claude/worktrees/site-facelift
+git add help/en/manual/index.shtml
+git commit -m "manual index: replace version table with styled card grid and legacy links"
+```
+
+---
+
+### Task 5: Style the JMRI Applications section
+
+**Files:**
+- Modify: `help/en/manual/index.shtml` — the Applications `<p>` + `<ul>`
+
+The "JMRI® Applications" block is a paragraph + bullet list. No structural changes needed — just remove the `<h2>` (replaced by `section-head` in Task 4) and tighten the prose.
+
+- [ ] **Step 1: Replace the Applications content**
+
+Find:
+
+```html
+      <p><strong>JMRI is a Java-based cross-platform program suite for model
+      railroaders.</strong><br>
+      It contains <a href="../html/apps/index.shtml">modular applications</a> for:</p>
+
+      <ul>
+        <li>Programming of Digital Command Control (DCC) decoders (<a href=
+        "../html/apps/DecoderPro/index.shtml">DecoderPro&reg;</a>)
+        </li>
+
+        <li>Drawing computer based panels for depicting a model railroad layout (<a href=
+        "../html/apps/PanelPro/index.shtml">PanelPro&trade;</a> and <a href=
+        "../html/apps/PanelPro/index.shtml#le">Layout Editor</a>)
+        </li>
+
+        <li>Controlling the layout (All modules)</li>
+
+        <li>Creating train manifests for duplicating railroad operations (<a href=
+        "../package/jmri/jmrit/operations/Operations.shtml">OperationsPro&trade;</a>)
+        </li>
+
+        <li>Controlling the signals on the layout (All modules)</li>
+
+        <li>Controlling lighting and sound in the room, and so forth (<a href=
+        "../html/tools/Audio.shtml">SoundPro&trade;</a>)
+        </li>
+      </ul>
+
+      <p>All this capability is contained in one <a href=
+      "https://jmri.org/download/index.shtml">install</a>.</p>
+```
+
+Replace with:
+
+```html
+      <p style="font-size: 0.85rem; color: #374151; line-height: 1.7; margin-bottom: 8px;">
+        JMRI is a Java-based cross-platform suite for model railroaders, containing
+        <a href="../html/apps/index.shtml">modular applications</a> for:
+      </p>
+      <ul style="font-size: 0.82rem; color: #374151; line-height: 1.7; margin: 0 0 12px 0; padding-left: 1.4rem;">
+        <li>Programming DCC decoders &mdash; <a href="../html/apps/DecoderPro/index.shtml">DecoderPro&reg;</a></li>
+        <li>Drawing control panels &mdash; <a href="../html/apps/PanelPro/index.shtml">PanelPro&trade;</a> and <a href="../html/apps/PanelPro/index.shtml#le">Layout Editor</a></li>
+        <li>Creating train manifests &mdash; <a href="../package/jmri/jmrit/operations/Operations.shtml">OperationsPro&trade;</a></li>
+        <li>Dispatching trains &mdash; <a href="../package/jmri/jmrit/dispatcher/Dispatcher.shtml">DispatcherPro&trade;</a></li>
+        <li>Controlling layout signals and lighting &mdash; <a href="../html/tools/Audio.shtml">SoundPro&trade;</a></li>
+      </ul>
+      <p style="font-size: 0.82rem; color: #374151; margin-bottom: 20px;">
+        All in one <a href="https://jmri.org/download/index.shtml">download</a>.
+      </p>
+```
+
+- [ ] **Step 2: Verify**
+
+```bash
+curl -s http://localhost:8080/help/en/manual/index.shtml | grep -A 2 'DCC decoders'
+```
+
+Expected: line contains `DecoderPro` link.
+
+- [ ] **Step 3: Commit**
+
+```bash
+cd /Users/spitfire/Projects/JMRI/.claude/worktrees/site-facelift
+git add help/en/manual/index.shtml
+git commit -m "manual index: tighten Applications section prose and list"
+```
+
+---
+
+### Task 6: Style the Step by Step section
+
+**Files:**
+- Modify: `help/en/manual/index.shtml` — the "Take it Step by Step" `<h2>` and content
+
+Replace the bare `<h2>` with a `section-head` div, keep the diagram image using the `step-diagram` class, and clean up the paragraph text.
+
+- [ ] **Step 1: Replace the Step by Step section**
+
+Find:
+
+```html
+      <h2>Take it Step by Step</h2>
+      <!-- image by Egbert Broerse @silverailscolo 2018 -->
+      <a href="images/JmriStepByStepDiagram.png"><img src="images/JmriStepByStepDiagram.png" width=
+      "421" height="298" alt="JMRI levels" style="float: right"></a>
+      <p>Our general advice is to start with the basics. For that we suggest you start setting up a
+      simple track connected to your Command Station first.<br>
+      When train(s) run and a turnout responds to your hand held throttle, it's time to open the
+      <a href="../html/hardware/index.shtml">Hardware Help</a> (use the Hardware tab at the top of
+      the page).<br>
+      Next is trying to do basic things with PanelPro, for example using a JMRI Throttle to run a
+      loco.<br>
+      Once that is operating like you expect, comes the time to build a Panel, fill your Roster,
+      etc.<br>
+      Make some notes for yourself, sketch a simple diagram to way you conceive you set up. Often
+      that helps better than words to get things sorted (and remember 2 years later why you chose
+      to type that funny turnout name).</p>
+
+      <p>You're not discouraged to dive in, but by taking on JMRI - or any powerful, but complex
+      thing - one step at a time you sort of build a solid foundation that will pay for itself in
+      due time.<br>
+      Gradually build on you foundation concepts of the program and pick up elements of interest by
+      following some of the links at the bottom of the left sidebar on the JMRI web Help.</p>
+
+      <p>If this is your first visit to our manual, we suggest that you take the
+      <a href="https://jmri.org/help/en/html/apps/DecoderPro/Tour.shtml">DecoderPro&reg; tour</a><br>
+      to get an overview of what we're about to cover.</p>
+```
+
+Replace with:
+
+```html
+      <p class="section-head">Take it step by step</p>
+      <!-- image by Egbert Broerse @silverailscolo 2018 -->
+      <a href="images/JmriStepByStepDiagram.png">
+        <img src="images/JmriStepByStepDiagram.png" alt="JMRI levels diagram" class="step-diagram">
+      </a>
+      <p style="font-size: 0.82rem; color: #374151; line-height: 1.75; margin-bottom: 10px;">
+        Start with the basics: get a simple track running from your Command Station. When trains run
+        and a turnout responds to your throttle, open the
+        <a href="../html/hardware/index.shtml">Hardware Help</a>. Then try basic PanelPro things —
+        a JMRI Throttle, a panel, a roster. Build on each step before moving to the next.
+      </p>
+      <p style="font-size: 0.82rem; color: #374151; line-height: 1.75; margin-bottom: 16px;">
+        New here? Start with the
+        <a href="https://jmri.org/help/en/html/apps/DecoderPro/Tour.shtml">DecoderPro&reg; tour</a>
+        for an overview of what JMRI can do.
+      </p>
+      <div style="clear: both;"></div>
+```
+
+- [ ] **Step 2: Verify**
+
+```bash
+curl -s http://localhost:8080/help/en/manual/index.shtml | grep -E 'step-diagram|section-head.*step'
+```
+
+Expected: both strings present.
+
+- [ ] **Step 3: Commit**
+
+```bash
+cd /Users/spitfire/Projects/JMRI/.claude/worktrees/site-facelift
+git add help/en/manual/index.shtml
+git commit -m "manual index: style Step by Step section with diagram class and tighter text"
+```
+
+---
+
+### Task 7: Style the System Requirements section
+
+**Files:**
+- Modify: `help/en/manual/index.shtml` — the System Requirements `<h2>` and content
+
+Replace the bare `<h2>` with `section-head`, and reformat the Java version list as a compact styled table.
+
+- [ ] **Step 1: Replace the System Requirements section**
+
+Find:
+
+```html
+      <h2>System Requirements</h2>
+
+      <p>JMRI&reg; requires that Java be installed, whether your computer is <a href=
+      "https://jmri.org/install/MacOSX.shtml">macOS</a>, <a href=
+      "https://jmri.org/install/WindowsNew.shtml">Windows</a>, or <a href=
+      "https://jmri.org/install/Linux.shtml">Linux</a> based.</p>
+
+      <p>Version 2.12 can run on any computer system that will run Java 1.5 or later.<br>
+      Version 2.14.1 requires Java 1.5 (or 1.6 if you wish for drag & drop)<br>
+      Version 3.10.1 requires Java 1.7 or later.<br>
+      Version 4.2 - 4.27 requires Java 1.8.<br>
+      Version 4.99 and up requires Java 11.</p>
+
+      <p>More on our <a href="/java/index.shtml">Java installer page</a>.</p>
+```
+
+Replace with:
+
+```html
+      <p class="section-head">System requirements</p>
+      <p style="font-size: 0.82rem; color: #374151; line-height: 1.7; margin-bottom: 10px;">
+        JMRI requires Java on
+        <a href="https://jmri.org/install/MacOSX.shtml">macOS</a>,
+        <a href="https://jmri.org/install/WindowsNew.shtml">Windows</a>, or
+        <a href="https://jmri.org/install/Linux.shtml">Linux</a>.
+        See the <a href="/java/index.shtml">Java installer page</a> for details.
+      </p>
+      <table class="req-table">
+        <thead>
+          <tr><th>JMRI version</th><th>Java required</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2.12</td><td>Java 1.5+</td></tr>
+          <tr><td>2.14.1</td><td>Java 1.5+ (1.6 for drag &amp; drop)</td></tr>
+          <tr><td>3.10.1</td><td>Java 1.7+</td></tr>
+          <tr><td>4.2 – 4.27</td><td>Java 1.8</td></tr>
+          <tr><td>4.99+ (current)</td><td>Java 11</td></tr>
+        </tbody>
+      </table>
+```
+
+- [ ] **Step 2: Verify**
+
+```bash
+curl -s http://localhost:8080/help/en/manual/index.shtml | grep -E 'req-table|section-head.*req|System req'
+```
+
+Expected: `req-table` class and the section-head are present.
+
+- [ ] **Step 3: Commit and push**
+
+```bash
+cd /Users/spitfire/Projects/JMRI/.claude/worktrees/site-facelift
+git add help/en/manual/index.shtml
+git commit -m "manual index: style System Requirements as compact table"
+git push origin site-facelift
+```
+
+---
+
+## Self-Review
+
+**Spec coverage:**
+- ✅ Architecture swap (no `default.css`, Tailwind head) — Task 1 + 2
+- ✅ Purple hero with CTAs — Task 3
+- ✅ Current manuals as card grid (5 apps) — Task 4
+- ✅ Legacy manuals as lighter link pills — Task 4
+- ✅ JMRI Applications section — Task 5
+- ✅ Step by Step with diagram — Task 6
+- ✅ System Requirements — Task 7
+- ✅ Sidebar CSS (matching homepage) — Task 1 `<style>` block
+- ✅ Footer (already updated in previous session) — no task needed, `Footer.shtml` already matches homepage
+
+**Placeholder scan:** No TBDs, all code blocks are complete HTML.
+
+**Consistency check:**
+- `section-head` class used consistently in Tasks 4–7
+- `manual-card` / `manual-card-name` / `manual-card-ver` defined in Task 1, used in Task 4
+- `legacy-group` / `legacy-ver` / `legacy-links` / `legacy-link` defined in Task 1, used in Task 4
+- `step-diagram` defined in Task 1, used in Task 6
+- `req-table` defined in Task 1, used in Task 7
+- All `#side` overrides in Task 1 match Acknowledgements.shtml exactly
+- All nav bar CSS in Task 1 matches Acknowledgements.shtml exactly

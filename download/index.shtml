@@ -5,229 +5,293 @@
     <title>JMRI: Releases</title>
     <meta name="author" content="John Plocher">
     <meta name="keywords" content="java model railroad JMRI download binaries binary code jar install">
-    <!--#include virtual="/Style.shtml" -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: Verdana, Geneva, sans-serif; font-size: 0.82rem; color: #374151; background: #fff; margin: 0; }
+
+        /* Fixed nav */
+        #mainNav { position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 50; background: #554FA0; }
+
+        /* Flex page wrapper */
+        #page-wrap { display: flex; padding-top: 64px; min-height: 100vh; }
+
+        /* Sidebar */
+        #side {
+            width: 220px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 64px;
+            max-height: calc(100vh - 64px);
+            overflow-y: auto;
+            background: #fff;
+            border-right: 1px solid rgba(119,136,153,0.15);
+            box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+            padding: 12px 0 24px;
+            scrollbar-width: thin;
+        }
+        #side > div[style*="text-align: center"] {
+            background: #554FA0;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+        }
+        #side dl { margin: 0; padding: 0 10px; }
+        #side dt { font-weight: 700; color: #374151; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 10px 0 3px; padding: 3px 4px; }
+        #side dd { margin: 0 0 4px 8px; }
+        #side a { color: #554FA0; text-decoration: none; font-size: 0.75rem; }
+        #side a:hover { text-decoration: underline; }
+        #side ul { margin: 2px 0 4px 0; padding-left: 14px; list-style: disc; }
+        #side li { margin-bottom: 1px; }
+        #close-side { display: none !important; }
+
+        /* Main content */
+        main { flex: 1; min-width: 0; padding: 0; }
+
+        /* Hero */
+        .dl-hero {
+            background: linear-gradient(135deg, #554FA0 0%, #3c3880 100%);
+            color: #fff;
+            padding: 36px 40px 32px;
+        }
+        .dl-hero h1 { font-size: 1.5rem; font-weight: 800; margin: 0 0 6px; }
+        .dl-hero .sub { font-size: 0.82rem; color: rgba(255,255,255,0.75); margin: 0 0 20px; }
+        .dl-btn-primary {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: #FFD700; color: #1e1a4a; font-weight: 700; font-size: 0.85rem;
+            padding: 10px 22px; border-radius: 8px; text-decoration: none;
+            transition: background 0.15s;
+        }
+        .dl-btn-primary:hover { background: #f5c800; text-decoration: none; }
+        .dl-btn-ghost {
+            display: inline-flex; align-items: center; gap: 8px;
+            border: 1.5px solid rgba(255,255,255,0.4); color: rgba(255,255,255,0.85);
+            font-weight: 600; font-size: 0.82rem;
+            padding: 9px 18px; border-radius: 8px; text-decoration: none;
+            transition: border-color 0.15s, color 0.15s; margin-left: 10px;
+        }
+        .dl-btn-ghost:hover { border-color: #fff; color: #fff; text-decoration: none; }
+
+        /* News callout */
+        .news-bar {
+            background: #f1f0fa;
+            border-left: 4px solid #554FA0;
+            padding: 12px 20px;
+            font-size: 0.78rem;
+            color: #374151;
+        }
+        .news-bar strong { color: #554FA0; }
+        .news-bar a { color: #554FA0; }
+
+        /* Content area */
+        .content { padding: 28px 40px 48px; }
+        .content h2 { font-size: 0.7rem; font-weight: 700; color: #778899; text-transform: uppercase; letter-spacing: 0.08em; margin: 28px 0 10px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+        .content p { line-height: 1.65; margin: 0 0 10px; }
+        .content ul, .content ol { padding-left: 20px; margin: 6px 0 10px; line-height: 1.65; }
+        .content a { color: #554FA0; }
+        .content a:hover { text-decoration: underline; }
+
+        /* Release cards */
+        .release-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .release-card-head {
+            background: #f8f7fd;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 14px 18px;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+        .release-card-head .ver { font-size: 1rem; font-weight: 800; color: #554FA0; }
+        .release-card-head .tag {
+            font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+            background: #554FA0; color: #fff; padding: 2px 8px; border-radius: 12px;
+        }
+        .release-card-head .tag.test { background: #778899; }
+        .release-card-body { padding: 16px 18px; }
+        .release-card-body p { margin: 0 0 8px; }
+
+        /* Platform download buttons */
+        .dl-platforms { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+        .dl-platform {
+            display: inline-flex; align-items: center; gap: 7px;
+            border: 1.5px solid #554FA0; color: #554FA0; background: #fff;
+            font-size: 0.78rem; font-weight: 700; padding: 8px 16px; border-radius: 8px;
+            text-decoration: none; transition: background 0.12s, color 0.12s;
+        }
+        .dl-platform:hover { background: #554FA0; color: #fff; text-decoration: none; }
+        .dl-platform i { font-size: 0.9rem; }
+
+        /* SHA block */
+        .sha-row { font-size: 0.68rem; color: #778899; margin: 2px 0 0 0; word-break: break-all; }
+
+        /* Legacy releases */
+        .legacy-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+        .legacy-card {
+            border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px;
+            flex: 1; min-width: 220px;
+        }
+        .legacy-card .lver { font-weight: 700; color: #554FA0; font-size: 0.82rem; margin-bottom: 4px; }
+        .legacy-card .ljava { font-size: 0.68rem; color: #778899; margin-bottom: 6px; }
+        .legacy-card a { color: #554FA0; font-size: 0.75rem; }
+
+        /* Related items */
+        .related-grid { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+        .related-card {
+            border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px;
+            flex: 1; min-width: 180px;
+        }
+        .related-card .rname { font-weight: 700; color: #554FA0; font-size: 0.82rem; margin-bottom: 4px; }
+        .related-card a { color: #554FA0; }
+    </style>
 </head>
 
 <body>
-    <!--#include virtual="/Header.shtml" -->
+<!--#include virtual="/Header.shtml" -->
 
-<div id="mBody">
+<div id="page-wrap">
 <!--#include virtual="Sidebar.shtml" -->
 
- <hr class="hide">
- <div id="mainContent">
-    <h1>JMRI: Releases</h1>
-    <p>This page describes JMRI releases.  Briefly, we have three kinds:</p>
-    <ul>
-    <li>"<a href="#prod-rel">Production releases</a>" about twice a year.  These are the ones we recommend to general users.
-    <li>"<a href="#test-rel">Test releases</a>", usually <a href="https://github.com/JMRI/JMRI/milestones?direction=asc&sort=due_date&state=open">about monthly</a>.
-        These contain new features and changes that will eventually appear in the next production release.
-    <li>Development builds, which are created every few hours as the
-        developers update the code. You can
-        <a href="https://builds.jmri.org/jenkins/job/development/job/packages/">download one of these</a>
-        if you want quick access to some particular fix, but please note that they're
-        not fully tested. Test releases get more testing as part of the release process.
-    </ul>
+<main>
+    <!-- Hero -->
+    <div class="dl-hero">
+        <h1>Download JMRI</h1>
+        <p class="sub">Production release 5.14 &mdash; recommended for all users &mdash; released December 13, 2025</p>
+        <a class="dl-btn-primary" href="#prod-download"><i class="fa fa-download"></i> Download 5.14</a>
+        <a class="dl-btn-ghost" href="../releasenotes/jmri5.14.shtml">Release notes</a>
+    </div>
 
-    <p>For more information on the (intended) release schedule, see the
-    <a href="https://github.com/JMRI/JMRI/milestones?direction=asc&sort=due_date&state=open">current list of milestones</a>
-    and the
-    <a href="../help/en/html/doc/Technical/TechRoadMap.shtml">development roadmap</a>.</p>
+    <!-- Latest news bar -->
+    <div class="news-bar">
+        <strong>Latest:</strong> Test release 5.15.6 is available (April 9, 2026) &mdash; working toward JMRI 5.16 production release in June 2026.
+        <a href="../releasenotes/jmri5.15.6.shtml">See the release note &rarr;</a>
+    </div>
 
-    <p>If you've never installed a version of this program before,
-    please read the installation guide (on the left) for your computer type and layout hardware.
-    They will show you how to install the things that are needed before the program will run.
-    These additional preliminary steps are one-time only and not necessary when updating.
-    If you've previously installed a working version of the program, you
-	only need to download and install one of the files
-	listed below to update.</p>
+    <div class="content">
 
-    <p>Installation guides:
-	<a href="../install/WindowsNew.shtml">Windows</a>,
-	<a href="../install/macOS.shtml">macOS</a>,
-	<a href="../install/Linux.shtml">Linux</a>
-
-    <p>See also the page of
-        <a href="/help/en/html/hardware/index.shtml">layout connections</a>.
-
-	<h1>Latest News</h1>
-	<dl>
-		<dt>Production release 5.14 available</dt>
-	    <dd>
-	    <p>On December 13, 2025 production release 5.14 was made available.</p>
-
-	    <p>
-	    Release 5.14 is the current "production" release, recommended
-	    for first-time users.
-	    Please see the
-	    <a href="../releasenotes/jmri5.14.shtml">release note</a>
-	    for additional information.</p>
-
-	    <dt>Test release 5.15.6 is available</dt>
-	    <dd>
-	    <p>Test release 5.15.6 was made available on April 9, 2026.
-
-        <p>JMRI 5.15.6 is the next release of the current development series, containing the latest
-        and greatest JMRI updates.
-
+        <h2>About JMRI releases</h2>
+        <p>JMRI comes in three release types:</p>
+        <ul>
+            <li><strong>Production releases</strong> &mdash; about twice a year. These are recommended for all users.</li>
+            <li><strong>Test releases</strong> &mdash; usually <a href="https://github.com/JMRI/JMRI/milestones?direction=asc&sort=due_date&state=open">about monthly</a>. These contain new features that will appear in the next production release.</li>
+            <li><strong>Development builds</strong> &mdash; created every few hours as developers update code. <a href="https://builds.jmri.org/jenkins/job/development/job/packages/">Download a development build</a> for quick access to a specific fix, but note these are not fully tested.</li>
+        </ul>
         <p>
-        The series is working toward the JMRI 5.16 production release, probably in June 2026.
-        <p>
-        For more
-	    information, including the links to download a copy,
-	    please see the
-	    <a href="../releasenotes/jmri5.15.6.shtml">release note</a>.
+            If this is your first install, read the installation guide for your platform (links in the sidebar) before downloading.
+            These preliminary steps are one-time only; when updating an existing installation you only need to download and run the installer below.
+        </p>
+        <p>See the <a href="https://github.com/JMRI/JMRI/milestones?direction=asc&sort=due_date&state=open">current milestones</a> and the <a href="../help/en/html/doc/Technical/TechRoadMap.shtml">development roadmap</a> for the intended release schedule.</p>
 
-	    <a href="#prod-rel">Release 5.14</a> is the current "production" release, recommended
-	    for first-time users.
+        <h2>Current production release</h2>
 
-	</dl>
+        <div class="release-card">
+            <div class="release-card-head">
+                <span class="ver">JMRI 5.14</span>
+                <span class="tag">Production</span>
+            </div>
+            <div class="release-card-body">
+                <p>Released December 13, 2025. Recommended for all first-time users and general use. Requires Java 11 minimum; Java 21 recommended. (<a href="http://jmri.org/java">How to install Java</a>)</p>
 
-  <div class="list">
-    <a id="prod-rel"></a>
-    <h2>JMRI 5.14 - Production release</h2>
-    <dl>
-    <dt class="im"><img src="../images/ico-jmri.gif" alt="JMRI logo"></dt>
-    <dd>
-        <a id="prod-download"></a><p class="dl">Download:</p>
-<div class="wide">
-<ul>
-<li>OS X / macOS: <a
-	href="https://github.com/JMRI/JMRI/releases/download/v5.14/JMRI.5.14+Rdea51dcccf.dmg">https://github.com/JMRI/JMRI/releases/download/v5.14/JMRI.5.14+Rdea51dcccf.dmg</a><br/>
-  sha256: ca715ab67968e97bfe2d2f04809f9980ab19b56523c9d9b09ca2727d6b0a9dcf </li>
+                <a id="prod-rel"></a><a id="prod-download"></a>
+                <div class="dl-platforms">
+                    <a class="dl-platform" href="https://github.com/JMRI/JMRI/releases/download/v5.14/JMRI.5.14+Rdea51dcccf.dmg">
+                        <i class="fa fa-apple"></i> macOS
+                    </a>
+                    <a class="dl-platform" href="https://github.com/JMRI/JMRI/releases/download/v5.14/JMRI.5.14+Rdea51dcccf.exe">
+                        <i class="fa fa-windows"></i> Windows
+                    </a>
+                    <a class="dl-platform" href="https://github.com/JMRI/JMRI/releases/download/v5.14/JMRI.5.14+Rdea51dcccf.tgz">
+                        <i class="fa fa-linux"></i> Linux
+                    </a>
+                </div>
 
-<li>Windows: <a
-	href="https://github.com/JMRI/JMRI/releases/download/v5.14/JMRI.5.14+Rdea51dcccf.exe">https://github.com/JMRI/JMRI/releases/download/v5.14/JMRI.5.14+Rdea51dcccf.exe</a><br/>
-   sha256: cff758d57c0ae21350275e21173cb9abb278b5c8ff5cf5b90e2ed7816e475136</li>
+                <div class="sha-row">macOS sha256: ca715ab67968e97bfe2d2f04809f9980ab19b56523c9d9b09ca2727d6b0a9dcf</div>
+                <div class="sha-row">Windows sha256: cff758d57c0ae21350275e21173cb9abb278b5c8ff5cf5b90e2ed7816e475136</div>
+                <div class="sha-row">Linux sha256: 757ae54505f8896a91167bd1ca3b8ad7470b1f635526ef07497d72bf9370ba0e</div>
 
-<li>Linux: <a
-	href="https://github.com/JMRI/JMRI/releases/download/v5.14/JMRI.5.14+Rdea51dcccf.tgz">https://github.com/JMRI/JMRI/releases/download/v5.14/JMRI.5.14+Rdea51dcccf.tgz</a><br/>
-   sha256: 757ae54505f8896a91167bd1ca3b8ad7470b1f635526ef07497d72bf9370ba0e</li>
-</ul>
-</div>
+                <ul style="margin-top:14px;">
+                    <li>For release contents, see the <a href="../releasenotes/jmri5.14.shtml">release note</a>.</li>
+                    <li>For install instructions, see the <a href="../help/en/html/setup/index.shtml">setup and installation pages</a>.</li>
+                    <li>For update instructions, see the <a href="../releasenotes/jmri5.14.shtml#update">update section of the release note</a>.</li>
+                    <li>We recommend verifying downloaded files using the sha256 checksums above.</li>
+                </ul>
 
-    <strong>Notes:</strong>
-    <ul>
-        <li>For more information on the release contents, please see the
-            <a href="../releasenotes/jmri5.14.shtml">release note</a>.</li>
-        <li>For instructions on using these files, please see the 
-            <a href="../help/en/html/setup/index.shtml">setup and installation pages linked from the upper left of this page</a>.
-        <li>These files can be used for either a new installation or updating an existing installation.
-            For updating instructions, please see the 
-            <a href="../releasenotes/jmri5.14.shtml#update">release note</a>.</li>
-        <li>This release requires at least Java 11 to work.
-            Java 21 is recommended.
-            (See <a href="http://jmri.org/java">our page on downloading and installing Java</a>)</li>
-        <li>We recommend that you verify the downloaded files using the provided sha256 key.</li>
-    </ul>
-    <p><br>
-    If you're looking to download Rodney Black's
-    <a href="http://cats4ctc.org"><!-- was http://home.comcast.net/~kb0oys/ --> CATS</a>
-    application, see the
-    <a href="http://cats4ctc.org"><!-- was http://home.comcast.net/~kb0oys/ --> CATS download page</a>.
-    </p>
+                <p style="margin-top:10px; font-size:0.75rem; color:#778899;">
+                    Looking for Rodney Black's CATS application?
+                    See the <a href="http://cats4ctc.org">CATS download page</a>.
+                </p>
+            </div>
+        </div>
 
-	<div style="clear: both"></div>
-    </dd>
-    </dl>
+        <h2>Legacy production releases</h2>
+        <p style="margin-bottom:12px;">These older releases are for users on earlier versions of Java that cannot run the current release.</p>
 
-    <h2>JMRI 4.26 - Production release for Java 8</h2>
-    <dl>
-    <dt class="im"><img src="../images/ico-jmri.gif" alt="JMRI logo"></dt>
-    <dd>
+        <div class="legacy-grid">
+            <div class="legacy-card">
+                <div class="lver">JMRI 4.26</div>
+                <div class="ljava">For Java 8 &mdash; released December 22, 2021</div>
+                <a href="../releasenotes/jmri4.26.shtml">Release note and downloads &rarr;</a>
+            </div>
+            <div class="legacy-card">
+                <div class="lver">JMRI 3.10.1</div>
+                <div class="ljava">For Java 1.6 &mdash; released January 11, 2015</div>
+                <a href="../releasenotes/jmri3.10.1.shtml">Release note and downloads &rarr;</a>
+            </div>
+            <div class="legacy-card">
+                <div class="lver">JMRI 2.14.1</div>
+                <div class="ljava">For Java 1.5 &mdash; released July 15, 2012</div>
+                <a href="../releasenotes/jmri2.14.1.shtml">Release note and downloads &rarr;</a>
+            </div>
+        </div>
 
-	    <p>
-	    Release 4.26 is recommended for JMRI users with computers that can only
-	    run Java 8. Please see the
-	    <a href="../releasenotes/jmri4.26.shtml">release note</A> for download and install
-	    information.
-	    <p>Production release 4.26 was made available on December 22, 2021.</p>
+        <a id="test-rel"></a>
+        <h2>Test releases</h2>
 
-	<div style="clear: both"></div>
-    </dd>
-    </dl>
+        <div class="release-card">
+            <div class="release-card-head">
+                <span class="ver">JMRI 5.15.6</span>
+                <span class="tag test">Test</span>
+            </div>
+            <div class="release-card-body">
+                <p>Released April 9, 2026. Working toward JMRI 5.16 production release, probably in June 2026. Contains the latest features and changes. Announced in the <a href="https://groups.io/g/jmriusers">JMRI users</a> group.</p>
+                <p>
+                    <a href="../releasenotes/jmri5.15.6.shtml">Release note and download links &rarr;</a>
+                </p>
+                <p style="font-size:0.75rem; color:#778899;">
+                    For the rough development schedule, see the <a href="../help/en/html/doc/Technical/TechRoadMap.shtml">JMRI road map</a>.
+                </p>
+            </div>
+        </div>
 
-    <h2>JMRI 3.10.1 - Production release for Java 1.6</h2>
-    <dl>
-    <dt class="im"><img src="../images/ico-jmri.gif" alt="JMRI logo"></dt>
-    <dd>
+        <h2>Related</h2>
 
-	    <p>
-	    Release 3.10.1 is recommended for JMRI users with computers that can only
-	    run Java 1.6. Please see the
-	    <a href="../releasenotes/jmri3.10.1.shtml">release note</A> for download and install
-	    information.
-	    <p>Production release 3.10.1 was made available on January 11, 2015.</p>
+        <div class="related-grid">
+            <div class="related-card">
+                <div class="rname">Java</div>
+                <p>JMRI requires Java. See <a href="https://www.jmri.org/java/index.shtml">how to install Java</a> for your platform.</p>
+            </div>
+            <div class="related-card">
+                <div class="rname">CATS</div>
+                <p>The Crandic Automated Traffic System &mdash; a JMRI-based application by Rodney Black for controlling and operating a model railroad. <a href="http://cats4ctc.org">CATS website &rarr;</a></p>
+            </div>
+        </div>
 
-	<div style="clear: both"></div>
-    </dd>
-    </dl>
+    </div><!-- /.content -->
 
-    <h2>JMRI 2.14.1 - Production release for Java 1.5</h2>
-    <dl>
-    <dt class="im"><img src="../images/ico-jmri.gif" alt="JMRI logo"></dt>
-    <dd>
+    <!--#include virtual="/Footer.shtml" -->
+</main>
 
-	    <p>
-	    Release 2.14.1 is recommended for JMRI users with computers that can only
-	    run Java 1.5. Please see the
-	    <a href="../releasenotes/jmri2.14.1.shtml">release note</A> for download and install
-	    information.
-	    <p>Production release 2.14.1 was made available on July 15, 2012.</p>
+</div><!-- /#page-wrap -->
 
-
-	<div style="clear: both"></div>
-    </dd>
-    </dl>
-
-    <a id="test-rel"></a>
-    <h2>JMRI - Test Releases</h2>
-    <p>As the program develops, we also produce test releases. You may
-	    want to try these, as new features will show up in them first. They
-	    are announced in the
-	    <a href="https://groups.io/g/jmriusers">JMRI users</a> Groups.io group.</p>
-
-    <p>
-        The most current test release is JMRI 5.15.6.  More information on it,
-        including the links to download a copy, can be found in the
-        <a href="../releasenotes/jmri5.15.6.shtml">release note</a>.
-
-	<p>
-	   For more information on the rough development schedule, please see the
-	   <a href="../help/en/html/doc/Technical/TechRoadMap.shtml">JMRI road map</a>
-	   (which is only occasionally updated).</p>
-
-<h2>Related Items</h2>
-<dl>
-
-	<dt class="im">
-        <a href="https://www.jmri.org/java/index.shtml" target="_blank"><img src="https://download.oracle.com/technetwork/java/get-java/getjavasoftware-88x31.png" alt="Get Java Software"/></a>
-        <dt><a href="https://www.jmri.org/java/index.shtml">Java</a></dt>
-	<dd>
-	    <p>[<a href="https://www.jmri.org/java/index.shtml">How to install Java</a>]</p>
-	</dd>
-
-	<dt class="im">
-	<a href="http://cats4ctc.org">
-	<img src="../images/CATS.png" alt="CATS"></a></dt>
-	<dt><a href="http://cats4ctc.org">CATS</a></dt>
-	<dd>
-	    <p>The Crandic Automated Traffic System (CATS)
-	    is a JMRI-based application by Rodney Black for
-	    controlling and operating a model railroad. There's
-	    more information on the
-	    <a href="http://cats4ctc.org"><!-- was http://home.comcast.net/~kb0oys/ --> CATS website</a>.
-	    </p>
-	</dd>
-
-    </dl>
-    </div> <!-- closes .list -->
-
-   <hr class="hide">
-   <!--#include virtual="/Footer.shtml" -->
-
-   </div> <!-- closes #mainContent-->
-  </div> <!-- closes #mBody-->
 <script src="/js/main.js"></script>
 </body>
 </html>

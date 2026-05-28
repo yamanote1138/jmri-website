@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/usr/local/apache2/htdocs/
+      # Directories sourced from the JMRI/JMRI app repository (expected alongside this repo)
+      - ../JMRI/help:/usr/local/apache2/htdocs/help
+      - ../JMRI/xml:/usr/local/apache2/htdocs/xml
+      - ../JMRI/resources:/usr/local/apache2/htdocs/resources
+      - ../JMRI/jython:/usr/local/apache2/htdocs/jython
+      - ../JMRI/web:/usr/local/apache2/htdocs/web

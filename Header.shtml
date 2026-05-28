@@ -1,89 +1,116 @@
-<!-- responsive Header.shtml since 2021-->
-  <p class="skipLink"><a href="#mainContent" accesskey="2">Skip to main content</a></p>
+<!-- Header.shtml — Tailwind rebuild -->
+<nav id="mainNav" class="!fixed top-0 left-0 right-0 z-50 bg-[#554FA0] flex items-center px-4 gap-2" style="height:64px;">
 
-  <div id="header">
-      <!-- Top tool bar -->
-      <div id="mainNav" class="bar-1">
+    <!-- Hamburger: shows sidebar on mobile, hidden on desktop by header.js / verifySidebarIcon -->
+    <button id="show-side" onclick="side_open()"
+            class="text-white/75 hover:text-white hover:bg-white/10 p-2 rounded-lg text-xl flex-shrink-0 transition-colors lg:hidden">
+        <i class="fa fa-bars"></i>
+    </button>
 
-          <div id="show-side" class="button inline xlarge"
-              onclick="side_open()"><i class="fa fa-bars"></i>
-          </div>
+    <!-- Logo -->
+    <a href="/" title="Return to JMRI.org home page" accesskey="1" class="flex-shrink-0 !no-underline">
+        <img src="/images/jmri-small.svg" alt="JMRI Logo" class="block" style="height:42px;">
+    </a>
 
-          <div class="button inline" style="padding:0;">
-              <a href="/" title="Return to JMRI.org home page" accesskey="1">
-                  <img src="/images/jmri-small.svg" alt="JMRI Logo" height="45">
-              </a>
-          </div>
+    <!-- Desktop nav -->
+    <div id="hor-nav" class="hidden lg:flex items-center gap-0.5 ml-3 flex-1">
+        <a href="/download/index.shtml"
+           class="!text-white/80 hover:!text-white hover:bg-white/10 px-3 py-2 rounded-lg text-sm !font-medium !no-underline transition-colors whitespace-nowrap">Releases</a>
+        <a href="/help/en/html/apps/index.shtml"
+           class="!text-white/80 hover:!text-white hover:bg-white/10 px-3 py-2 rounded-lg text-sm !font-medium !no-underline transition-colors whitespace-nowrap">Applications</a>
+        <a href="/help/en/html/hardware/index.shtml"
+           class="!text-white/80 hover:!text-white hover:bg-white/10 px-3 py-2 rounded-lg text-sm !font-medium !no-underline transition-colors whitespace-nowrap">Hardware</a>
+        <a href="/help/en/webtoc.shtml"
+           class="!text-white/80 hover:!text-white hover:bg-white/10 px-3 py-2 rounded-lg text-sm !font-medium !no-underline transition-colors whitespace-nowrap">Help Index</a>
+        <a href="/help/en/manual/index.shtml"
+           class="!text-white/80 hover:!text-white hover:bg-white/10 px-3 py-2 rounded-lg text-sm !font-medium !no-underline transition-colors whitespace-nowrap">Manuals</a>
+        <a href="/help/en/html/doc/Technical/index.shtml"
+           class="!text-white/80 hover:!text-white hover:bg-white/10 px-3 py-2 rounded-lg text-sm !font-medium !no-underline transition-colors whitespace-nowrap">Developers</a>
+        <a href="/help/en/Acknowledgements.shtml"
+           class="!text-white/80 hover:!text-white hover:bg-white/10 px-3 py-2 rounded-lg text-sm !font-medium !no-underline transition-colors whitespace-nowrap">Acknowledgements</a>
+    </div>
 
-          <div id="hor-nav" class="inline"><!-- "hor-nav" show/hide by mediaquery -->
-              <div id="nav_dl" class="button inline"><a
-                        href="/download/index.shtml"
-                        title="Get the JMRI software">Releases</a></div><!-- menu renamed from Download (action?)-->
-              <div id="nav_apps" class="button inline"><a
-                        href="/help/en/html/apps/index.shtml"
-                        title="Learn about JMRI applications">Applications</a></div>
-              <div id="nav_hw" class="button inline"><a
-                        href="/help/en/html/hardware/index.shtml"
-                        title="What hardware does JMRI support">Hardware</a></div>
-              <div id="nav_help" class="button inline"><a
-                        href="/help/en/webtoc.shtml"
-                        title="JMRI Help Screens">Help Index</a></div>
-              <div id="nav_manuals" class="button inline"><a
-                        href="/help/en/manual/index.shtml"
-                        title="JMRI Manuals">Manuals</a></div>
-              <div id="nav_dev" class="button inline"><a
-                        href="/help/en/html/doc/Technical/index.shtml"
-                        title="Developing and extending JMRI">Developers</a></div>
-              <div id="nav_ack" class="button inline"><a
-                        href="/help/en/Acknowledgements.shtml"
-                        title="Who is JMRI">Acknowledgements</a></div>
-<!--              <a class="dropdown-menuitem button"-->
-<!--                 href="/"-->
-<!--                 title="Les pages d'aide JMRI en francais"><i class="fa fa-caret-right"></i> Français</a>-->
-          </div>
+    <!-- Mobile dropdown -->
+    <div id="drop-nav" class="flex lg:hidden ml-auto relative">
+        <button id="navbtn-more" onclick="open_more(this, 'Menu ')"
+                class="text-white/80 hover:text-white hover:bg-white/10 text-sm px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5">
+            Menu <i class="fa fa-caret-down"></i>
+        </button>
+        <div id="more"
+             class="absolute right-0 top-full mt-2 bg-[#3c3880] rounded-xl shadow-2xl border border-white/10 overflow-hidden min-w-[200px] z-50"
+             style="display:none;">
+            <a href="/download/index.shtml"        class="block !text-white/85 hover:bg-white/10 px-4 py-2.5 text-sm !no-underline">Releases</a>
+            <a href="/help/en/html/apps/index.shtml"  class="block !text-white/85 hover:bg-white/10 px-4 py-2.5 text-sm !no-underline">Applications</a>
+            <a href="/help/en/html/hardware/index.shtml" class="block !text-white/85 hover:bg-white/10 px-4 py-2.5 text-sm !no-underline">Hardware</a>
+            <a href="/help/en/webtoc.shtml"        class="block !text-white/85 hover:bg-white/10 px-4 py-2.5 text-sm !no-underline">Help Index</a>
+            <a href="/help/en/manual/index.shtml"  class="block !text-white/85 hover:bg-white/10 px-4 py-2.5 text-sm !no-underline">Manuals</a>
+            <a href="/help/en/html/doc/Technical/index.shtml" class="block !text-white/85 hover:bg-white/10 px-4 py-2.5 text-sm !no-underline">Developers</a>
+            <a href="/help/en/Acknowledgements.shtml" class="block !text-white/85 hover:bg-white/10 px-4 py-2.5 text-sm !no-underline">Acknowledgements</a>
+        </div>
+    </div>
 
-          <div id="drop-nav" class="dropdown inline">
-              <!-- show/hide by mediaquery -->
-              <div id="navbtn-more" onclick="open_more(this, 'help &amp; more ')"
-                   class="button inline">help &amp; more <i class="fa fa-caret-down"></i>
-              </div>
-              <div id="more" class="dropdown-content" style="display:none">
-                  <a class="dropdown-menuitem button"
-                     href="/download/index.shtml"
-                     title="Get the JMRI software">Releases</a><!-- menu renamed from Download (action?)-->
-                  <a class="dropdown-menuitem button"
-                     href="/help/en/html/apps/index.shtml"
-                     title="Learn about JMRI applications">Applications</a>
-                  <a class="dropdown-menuitem button"
-                     href="/help/en/html/hardware/index.shtml"
-                     title="What hardware does JMRI support">Hardware</a>
-                  <a class="dropdown-menuitem button"
-                     href="/help/en/webtoc.shtml"
-                     title="JMRI Help Screens">Help Index</a>
-                  <a class="dropdown-menuitem button"
-                     href="/help/en/manual/index.shtml"
-                     title="JMRI Manuals">Manuals</a>
-                  <a class="dropdown-menuitem button"
-                     href="/help/en/html/doc/Technical/index.shtml"
-                     title="Developing and extending JMRI">Developers</a>
-                  <a class="dropdown-menuitem button"
-                     href="/help/en/Acknowledgements.shtml"
-                     title="Who is JMRI">Acknowledgements</a>
-              </div>
-          </div>
+    <!-- Search icon -->
+    <div class="flex-shrink-0 flex items-center">
+        <div id="searchform" style="display:none; position:absolute; right:0; top:64px; width:440px; z-index:100; background:white; color:#1e293b; border-radius:0 0 14px 14px; box-shadow:0 16px 48px rgba(0,0,0,0.18); border:1px solid #e2e8f0; border-top:3px solid #554FA0; padding:12px 14px 14px;">
+            <div id="pf-search"></div>
+        </div>
+        <button id="magnify" onclick="toggleSearch(this, event)" title="Search JMRI.org"
+                class="text-white/80 hover:text-white hover:bg-white/10 p-2 rounded-lg transition-colors text-base">
+            <i class="fa fa-search"></i>
+        </button>
+    </div>
 
-          <div class="button inline xlarge floatRight" onclick="open_search(this)" id="magnify"
-              title="Search JMRI.org"><i class="fa fa-search"></i>
-          </div>
-          <!--  Search Form -->
-          <div id="searchform" class="inline" style="display:none; padding:0;">
-              <div class="gcse-search"></div>
-          </div> <!--  End #searchform -->
+</nav>
 
-      </div>
-  </div> <!-- closes #header-->
-<!--website2021 javascript includes for dropdown menu-item and GoogleSearch form-->
-<script async src="https://cse.google.com/cse.js?cx=ec997d9b2c290dd18"></script>
-<!--website 2021 to collapse menu on narrow screens-->
+<link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+<style>
+#pf-search {
+    --pagefind-ui-scale: 0.85;
+    --pagefind-ui-primary: #554FA0;
+    --pagefind-ui-text: #1e293b;
+    --pagefind-ui-background: #fff;
+    --pagefind-ui-border: #e2e8f0;
+    --pagefind-ui-tag: #554FA0;
+    --pagefind-ui-border-radius: 8px;
+    --pagefind-ui-font: Verdana, sans-serif;
+}
+.pagefind-ui__results-area { max-height: 60vh; overflow-y: auto; }
+</style>
+
+<script>
+function toggleSearch(btn, e) {
+    if (e) e.stopPropagation();
+    var p = document.getElementById('searchform');
+    var isOpen = p.style.display !== 'none';
+    p.style.display = isOpen ? 'none' : 'block';
+    btn.innerHTML = isOpen ? "<i class='fa fa-search'></i>" : "<i class='fa fa-close'></i>";
+    if (!isOpen) {
+        setTimeout(function () { var i = p.querySelector('input'); if (i) i.focus(); }, 80);
+    }
+}
+
+document.addEventListener('click', function (e) {
+    var p = document.getElementById('searchform');
+    if (p.style.display !== 'none' && !p.contains(e.target)) {
+        p.style.display = 'none';
+        document.getElementById('magnify').innerHTML = "<i class='fa fa-search'></i>";
+    }
+});
+
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+        document.getElementById('searchform').style.display = 'none';
+        document.getElementById('magnify').innerHTML = "<i class='fa fa-search'></i>";
+    }
+});
+
+var _pf = document.createElement('script');
+_pf.src = '/_pagefind/pagefind-ui.js';
+_pf.onload = function () {
+    new PagefindUI({ element: '#pf-search', showImages: false, resetStyles: true });
+};
+document.head.appendChild(_pf);
+</script>
+
 <script src="/js/header.js"></script>
 <!-- /Header.shtml -->

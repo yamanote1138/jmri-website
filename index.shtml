@@ -2,14 +2,97 @@
 <html lang="en">
 
 <head>
-    <title>
-        JMRI: A Java Model Railroad Interface
-    </title>
+    <title>JMRI: A Java Model Railroad Interface</title>
     <meta name="author" content="Bob Jacobsen">
     <meta name="author" content="John Plocher">
     <meta name="author" content="Egbert Broerse">
     <meta name="keywords" content="java model railroad JMRI decoderpro panelpro operationspro signalpro loconet DCC NMRA">
+    <script src="https://cdn.tailwindcss.com"></script>
     <!--#include virtual="/Style.shtml" -->
+    <style>
+    /* === SIDEBAR OVERRIDES (homepage only) === */
+    #side {
+        background: #fff;
+        border-right: 1px solid rgba(119,136,153,0.15);
+        box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+        padding: 0 0 2rem 0;
+    }
+    #side > div[style*="text-align: center"] {
+        background: #554FA0;
+        color: white !important;
+        font-weight: 600;
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.65rem 1rem;
+        margin: 0;
+    }
+    #side dl {
+        padding: 0.25rem 0.75rem 0 0.75rem;
+        margin: 0;
+    }
+    #side dt {
+        font-size: 0.82rem;
+        font-weight: 700;
+        margin: 0.65rem 0 0.1rem 0;
+        padding: 0;
+        color: #554FA0;
+        border: none;
+    }
+    #side dt a, #side dt a:visited {
+        color: #554FA0 !important;
+        font-weight: 700;
+    }
+    #side dd {
+        font-size: 0.72rem;
+        color: #555;
+        line-height: 1.45;
+        margin: 0 0 0.35rem 0;
+        padding: 0 0 0.45rem 0;
+        border-bottom: 1px solid rgba(119,136,153,0.1);
+    }
+    #side dd a, #side dd a:visited {
+        color: #554FA0 !important;
+        font-weight: normal;
+    }
+    #side h3 {
+        font-size: 0.72rem !important;
+        font-weight: 700 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: #778899 !important;
+        padding: 0.85rem 0.75rem 0.25rem 0.75rem !important;
+        margin: 0 !important;
+        border: none !important;
+        background: none;
+    }
+    #side h4 {
+        font-size: 0.72rem !important;
+        color: #778899 !important;
+        font-weight: 600 !important;
+        padding: 0.35rem 0 0.1rem 0.4rem !important;
+        margin: 0 !important;
+        border: none !important;
+    }
+    #side ul { padding: 0 0 0 0.4rem; margin: 0; }
+    #side li {
+        font-size: 0.74rem;
+        padding: 0.12rem 0 0.12rem 0.3rem;
+        border: none;
+        color: #444;
+        list-style: none;
+    }
+    #side li a, #side li a:visited {
+        color: #554FA0 !important;
+        font-weight: normal;
+    }
+    #side p {
+        font-size: 0.72rem;
+        color: #555;
+        margin: 0.1rem 0 0.25rem 0;
+        line-height: 1.4;
+    }
+    </style>
 </head>
 
 <body>
@@ -17,451 +100,254 @@
     <p class="skipLink"><a href="#mainContent" accesskey="2">Skip to main content</a></p>
 
     <!--#include virtual="/Header.shtml" -->
-	<div id="mBody">
+    <div id="mBody">
       <!--#include virtual="Sidebar.shtml" -->
 
-	<hr class="hide">	<!-- only shows up on printouts -->
-    <!-- load last to see mainContent on top of small screen, block is moved via css -->
-	<div id="mainContent">	<!-- Body of page -->
+    <hr class="hide">
+    <div id="mainContent">
 
-        <div id="teaser">
-            <h1>What is JMRI?</h1>
-
-            <div class="flex-container"><!-- flex is a set for responsive positioning on different screen sizes -->
-                <div id="icon-large" class="flex-item-30">
-                    <!-- Logo -->
-                    <img src="images/logo-jmri.gif" alt="JMRI Logo" style="object-fit: scale-down;">
-                    <!-- /Logo -->
-                </div>
-
-                <div class="flex-item-70">
-                <p>The JMRI project is building tools for model railroad computer control.
-                We want it to be usable to as many people as possible,
-                so we're building it in Java to run anywhere,
-                and we're trying to make it independent of specific hardware systems.</p>
-                <p>JMRI is intended as a jumping-off point for hobbyists
-                who want to control their layouts with a computer
-                without having to create an entire system from scratch.</p>
-                </div>
-                <div class="flex-item-70">
-                <p>You can manage your locomotive rosters and easily program your decoders using
-                <a href="./help/en/html/apps/DecoderPro/index.shtml">DecoderPro&reg;</a>.</p>
-                <p>You can build control panels and control your layout using
-                <a href="./help/en/html/apps/PanelPro/index.shtml">PanelPro&trade;</a> to set up signaling and other functions.
-                <a href="./help/en/html/apps/OperationsPro/index.shtml">OperationsPro&trade;</a>
-                lets you create manifests that route cars across your railroad from shipper to receiver,
-                and provide train crews with operating instructions.</p>
-                <p>Going beyond the basics, you can use <a href="./help/en/html/tools/Logix.shtml">Logix</a> to
-                automate your layout's behavior, interface with X10 and Insteon systems to control your
-                layout room's <a href="./help/en/html/tools/Lights.shtml">lights</a>
-                and write
-                <a href="./help/en/html/tools/scripting/index.shtml">scripts</a> to extend the capabilities
-                of the system.</p>
-                </div>
-                <div class="flex-item-30">
-                    <!-- Photograph on home landing page -->
-                    <img src="images/Home_Fireman1940PD_cropflip_purple.jpg"
-                         style="max-width:100%; height:auto; float:right;"
-                         alt="fireman on the NYC">
-                         <!-- Public Domain image of a fireman on the NYC Chicago to Glacier Park Empire Builder, ca.
-                                 1940, original image by Charles O'Rear, 1941-, Photographer (NARA record: 3403717)
-                                 (U.S. National Archives and Records Administration) [Public domain], via Wikimedia
-                                 Commons from Wikimedia Commons, url = https://commons.wikimedia
-                                 .org/wiki/File%3AFIREMAN_ON_THE_EMPIRE_BUILDER_PASSENGER_TRAIN_ENROUTE_FROM_CHICAGO_TO_EAST_GLACIER_PARK%2C_MONTANA%2C_AND_SEATTLE..._-_NARA_-_556083.jpg,
-                                 flipped and recolored 2016 by EBR for JMRI"-->
-                </div>
-            </div>
-            <p>
-            As an open source project, JMRI is evolving in many directions at once. You can get
-            involved at as many levels:</p>
-            <ul>
-                <li> <strong>Learn about JMRI:</strong>
-                <ul>
-                    <li>check out the
-                    <a href="help/en/webindex.shtml">online Help</a> and
-                    <a href="help/en/html/FAQ.shtml">FAQs</a></li>
-                    <li>follow the <a href="/help/en/manual/index.shtml" title="DecoderPro Manual">DecoderPro
-                    manual</a></li>
-                    <li>study the <a href="help/en/html/apps/PanelPro/FAQ.shtml">PanelPro FAQs</a>
-                    and <a href="community/clinics/">JMRI Clinics</a></li>
-                    <li>(or switch to our <a href="index_fr.shtml">French</a> online Help)</li>
-                </ul>
-                <li> <strong>Kick the tires:</strong>
-                <ul>
-                    <li><a href="/download/index.shtml" title="Get the latest software">download</a> JMRI
-                    <li>install it on <a href="./install/WindowsNew.shtml">Windows</a>, <a
-                        href="./install/MacOSX.shtml">macOS</a> or <a href="./install/Linux.shtml">Linux</a>
-                    <li><a href="/help/en/html/hardware/index.shtml">connect it</a> to your layout</li>
-                </ul>
-                <li><strong>Share your experiences:</strong>
-                <ul>
-                    <li>browse or <a href="https://groups.io/g/jmriusers/join" title="jmriusers groups.io group">join
-                    </a> the <a href="https://groups.io/g/jmriusers/topics">JMRI Users Groups.io</a> Group</li>
-                </ul>
-                <li> <strong>Help extend and develop the program code:</strong>
-                <ul>
-                    <li>look
-                    <a href="/help/en/html/doc/Technical/index.shtml" title="Developing and extending JMRI">under the hood</a>
-                    <li>
-                    <a href="/help/en/html/doc/Technical/getgitcode.shtml">get the source code</a>
-                    <li>browse or <a href="https://jmri-developers.groups.io/g/jmri/join">subscribe</a> to the
-                <a href="https://jmri-developers.groups.io/g/jmri/topics">JMRI-Developers</a> mailing list</li>
-                </ul>
-                <li><a href="/donations.shtml">Make a small donation</a> to help defray the costs of keeping JMRI
-                going.
-                <span class="donate">&nbsp;<a href="donations.shtml">Donate...</a>&nbsp;</span>
-                </li>
-            </ul>
-
-            <p>Whatever it is that you choose to do with JMRI, and however you get involved,
-            <strong>welcome to our community!</strong>
-            </p>
-        </div> <!-- closes #teaser-->
-
-        <h2><a id="download">Downloadable Releases</a></h2>
-        <!-- Accordions -->
-        <div class="flex-container">
-            <div class="flex-item-50">
-                <h4 onclick="collapse('download1')" class="button card-1">JMRI 5.14 Production Release</h4>
-                <div id="download1" class="hidden">
-                    <p><a href="/download/index.shtml#prod-rel">Download 5.14</a></p>
-                    Released on December 13, 2025.
-                    <p>
-                    JMRI 5.14 is recommended for new users. It is the most
-                    recent stable production release.</p>
-                    <p>For more information, see the
-                    <a href="releasenotes/jmri5.14.shtml">JMRI 5.14 Release Note</a>,
-                    which also contains the download links.</p>
-                </div>
-            </div>
-
-           <div class="flex-item-50">
-                <h4 onclick="collapse('download2')" class="button card-1">JMRI 5.15.6 Test Release</h4>
-                <div id="download2" class="hidden">
-                    <p><a href="releasenotes/jmri5.15.6.shtml"></a></p>
-                    Released on April 9, 2026.
-                    <p>
-                    This is the next in a series working toward the next JMRI production release 5.16
-                    probably in June 2026.
-
-                    <p>
-                    For more information on this test release, please read the
-                    <a href="releasenotes/jmri5.15.6.shtml">JMRI 5.15.6 Release Note</a>,
-                    which also contains the download links.
+        <!-- HERO -->
+        <div class="bg-gradient-to-br from-[#554FA0] to-[#3c3880] rounded-2xl p-8 mb-8 mt-1">
+            <div class="flex flex-wrap gap-8 items-start">
+                <div class="flex-1 min-w-[280px]">
+                    <!-- Logo + Title lockup -->
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="bg-white rounded-xl p-2 flex-shrink-0 shadow-md">
+                            <img src="images/logo-jmri.gif" alt="JMRI Logo" class="h-14 w-auto block">
+                        </div>
+                        <h1 class="!text-3xl !font-bold !text-white !m-0 !p-0 !leading-tight !border-0">What is JMRI?</h1>
+                    </div>
+                    <p class="!text-purple-100 text-[0.95rem] leading-relaxed !mb-1 !mt-0">
+                        JMRI is an open-source toolkit for model railroad computer control &mdash; runs on Windows, macOS and Linux, and supports virtually any DCC system.
                     </p>
-                    <a href="#download">Release 5.14</a> is the current "production" release, recommended
-                    for first-time users.
+                    <p class="!text-white/55 text-sm !mb-6 !mt-1">
+                        Manage locomotive rosters, build control panels, automate your layout, and more.
+                    </p>
+                    <div class="flex flex-wrap gap-3 mb-5">
+                        <a href="/download/index.shtml" class="bg-[#FFD700] !text-[#3c3880] !font-bold px-5 py-2.5 rounded-lg text-sm !no-underline">&#11015; Download JMRI</a>
+                        <a href="help/en/webindex.shtml" class="bg-white/15 !text-white border border-white/30 !font-medium px-5 py-2.5 rounded-lg text-sm !no-underline">Browse Help</a>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="./help/en/html/apps/DecoderPro/index.shtml" class="bg-white/10 border border-white/20 px-3 py-1.5 rounded-full text-xs !font-medium !text-white/90 !no-underline">DecoderPro&reg;</a>
+                        <a href="./help/en/html/apps/PanelPro/index.shtml" class="bg-white/10 border border-white/20 px-3 py-1.5 rounded-full text-xs !font-medium !text-white/90 !no-underline">PanelPro&trade;</a>
+                        <a href="./help/en/html/apps/OperationsPro/index.shtml" class="bg-white/10 border border-white/20 px-3 py-1.5 rounded-full text-xs !font-medium !text-white/90 !no-underline">OperationsPro&trade;</a>
+                        <a href="./help/en/html/tools/Logix.shtml" class="bg-white/10 border border-white/20 px-3 py-1.5 rounded-full text-xs !font-medium !text-white/90 !no-underline">Logix Automation</a>
+                    </div>
                 </div>
-            </div>
-
-            <div class="flex-item-50">
-                <h4 onclick="collapse('download3')" class="button card-1">JMRI 4.26 Production
-                    Release</h4>
-                <div id="download3" class="hidden">
-                    <p><a href="releasenotes/jmri4.26.shtml"></a></p>
-                    Released on December 22, 2021.
-                    <p>
-                    JMRI 4.26 is recommended for JMRI users with computers
-                    that can only run Java 8; later releases require Java 11 or later.</p>
-                    <p>For more information, see the
-                    <a href="releasenotes/jmri4.26.shtml">JMRI 4.26 Release Note</a>,
-                    which also contains the download links.</p>
-                </div>
-            </div>
-
-            <div class="flex-item-50">
-                <h4 onclick="collapse('download4')" class="button card-1">JMRI 3.10.1 Production
-                    Release</h4>
-                <div id="download4" class="hidden">
-                    <p><a href="releasenotes/jmri3.10.1.shtml"></a></p>
-                    Released on January 11, 2015.
-                    <p>
-                    JMRI 3.10.1 is recommended for JMRI users with computers
-                    that can only run Java 1.6.</p>
-                    <p>For more information, see the
-                    <a href="releasenotes/jmri3.10.1.shtml">JMRI 3.10.1 Release Note</a>,
-                    which also contains the download links.</p>
-                </div>
-            </div>
-
-            <div class="flex-item-50">
-                <h4 onclick="collapse('download5')" class="button card-1">JMRI 2.14.1 Production
-                    Release</h4>
-                <div id="download5" class="hidden">
-                    <p><a href="releasenotes/jmri2.14.1.shtml"></a></p>
-                    Released on July 15, 2012.
-                    <p>
-                    JMRI 2.14.1 is recommended for JMRI users with computers
-                    that can only run Java 1.5.</p>
-                    <p>For more information, see the
-                    <a href="releasenotes/jmri2.14.1.shtml">JMRI 2.14.1 Release Note</a>,
-                    which also contains the download links.</p>
+                <div class="flex-shrink-0 hidden sm:block">
+                    <img src="images/Home_Fireman1940PD_cropflip_purple.jpg"
+                         alt="Fireman on the NYC Empire Builder, ca. 1940"
+                         class="h-52 w-auto rounded-xl object-cover shadow-xl opacity-80">
                 </div>
             </div>
         </div>
 
-        <div class="list">
-       	<h2>JMRI at NMRA 2026 Convention</h2>
-		    <dl>
-		    <dt class="im">
-			<a href="http://www.nmra2026.org"><img src="https://www.nmra2026.org/wp-content/uploads/2026/02/d88e70f9-276x300.png" width="60" height="60"  alt="NMRA convention logo"></a>
-		    </dt>
-		    <dd>
-			There are multiple
-			<a href="community/clinics/NMRA2026/index.shtml">JMRI clinics</a> planned at the
-			<a href="http://www.nmra2026.org">NMRA 2026 National Convention</a>
-			in Chattanooga Tennessee, along with our traditional user get-together.
-			<br>
-			<a href="community/clinics/NMRA2026/index.shtml">NMRA 2026 Clinic summary</a>
-		    </dd>
-	        </dl>
-       	<h2>New application Timetable Automation System is available</h2>
-		    <dl>
-		    <dt class="im">
-			<a href="https://groups.io/g/jmriusers/message/248163"><img src="./images/ico-jmri.gif" width="44" height="44" alt="Post describing application"></a>
-		    </dt>
-		    <dd>
-			The 
-			<a href="https://groups.io/g/jmriusers/message/248163">Timetable Automation System</a>
-			by James E. Petts is a system built on JMRI that lets you run your trains based on a timetable of your own choosing.
-			See the 
-			<a href="https://groups.io/g/jmriusers/message/248163">announcement</a>
-			for more information on getting it and setting it up.
-		    </dd>
-	        </dl>
-       	<h2>JMRI shirts are available!</h2>
-		    <dl>
-		    <dt class="im">
-			<a href="https://www.daylightsales.net/product-category/jmri/"><img src="https://www.daylightsales.net/wp-content/uploads/2025/05/JMRI_SP10_Denim_Faded-Blue.jpg" width="60" height="60"  alt="JMRI shirt image"></a>
-		    </dt>
-		    <dd>
-			<a href="https://www.daylightsales.net">Daylight Sales</a> now has
-			<a href="https://www.daylightsales.net/product-category/jmri/">three kinds of shirts </a>
-			available with the JMRI logo embroidered on them.
-		    </dd>
-	        </dl>
-       	<h2>JMRI at NMRA 2025 Convention</h2>
-		    <dl>
-		    <dt class="im">
-			<a href="http://www.nmra2025.org"><img src="https://nmra2025.com/wp-content/uploads/2023/08/NMRA2025_Logo_ReducedSize_200px.png" width="60" height="60"  alt="NMRA convention logo"></a>
-		    </dt>
-		    <dd>
-			There are multiple
-			<a href="community/clinics/NMRA2025/index.shtml">JMRI clinics</a> planned at the
-			<a href="http://www.nmra2025.org">NMRA 2025 National Convention</a>
-			in Novi Michigan, along with our traditional user get-together.
-			<br>
-			<a href="community/clinics/NMRA2025/index.shtml">NMRA 2025 Clinic summary</a>
-		    </dd>
-	        </dl>
-        <h2><a href="./images/JMRI-at-25.pdf">JMRI at 25 and 10,000 updates</a></h2>
-        <dl>
-            <dt class="im">
-                <a href="./images/JMRI-at-25.pdf"><img src="./images/ico-jmri.gif" width="44" height="44" alt="Press Release"></a>
-            </dt>
-            <dd>
-                JMRI is celebrating its 25th birthday!  It first started to come together in October of 1999. It's come a long way since!
-                <p>
-                We're also celebrating the 10,000 
-                <a href="https://github.com/JMRI/JMRI/pulls?q=is%3Apr+is%3Amerged+">contributed update</a> 
-                to the JMRI source code. Thanks to 
-                <a href="https://www.jmri.org/help/en/Acknowledgements.shtml">all the people who've worked on JMRI</a> over the years.
-                <p>
-                For more information, see 
-                    <a href="/images/JMRI-at-25.pdf">here</a>.
-            </dd>
-        </dl>
+        <!-- GET INVOLVED -->
+        <div class="mb-8">
+            <h2 class="!text-base !font-semibold !text-[#554FA0] !m-0 !mb-4 !pb-2 !pl-0 !border-b !border-slate-200 !border-t-0 !border-l-0 !border-r-0">Get Involved</h2>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                    <div class="font-semibold text-[#554FA0] text-sm mb-3">&#128218; Learn</div>
+                    <ul class="!list-none !p-0 !m-0 space-y-1.5 text-sm">
+                        <li><a href="help/en/webindex.shtml" class="!text-[#554FA0] hover:underline">Online Help &amp; Index</a></li>
+                        <li><a href="help/en/html/FAQ.shtml" class="!text-[#554FA0] hover:underline">FAQs</a></li>
+                        <li><a href="/help/en/manual/index.shtml" class="!text-[#554FA0] hover:underline">DecoderPro Manual</a></li>
+                        <li><a href="community/clinics/" class="!text-[#554FA0] hover:underline">JMRI Clinics</a></li>
+                    </ul>
+                </div>
+                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                    <div class="font-semibold text-[#554FA0] text-sm mb-3">&#11015; Install</div>
+                    <ul class="!list-none !p-0 !m-0 space-y-1.5 text-sm">
+                        <li><a href="/download/index.shtml" class="!text-[#554FA0] hover:underline">Download latest release</a></li>
+                        <li><a href="./install/WindowsNew.shtml" class="!text-[#554FA0] hover:underline">Windows</a></li>
+                        <li><a href="./install/MacOSX.shtml" class="!text-[#554FA0] hover:underline">macOS</a></li>
+                        <li><a href="./install/Linux.shtml" class="!text-[#554FA0] hover:underline">Linux</a></li>
+                    </ul>
+                </div>
+                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                    <div class="font-semibold text-[#554FA0] text-sm mb-3">&#128172; Community</div>
+                    <ul class="!list-none !p-0 !m-0 space-y-1.5 text-sm">
+                        <li><a href="https://groups.io/g/jmriusers/topics" class="!text-[#554FA0] hover:underline">JMRI Users Group</a></li>
+                        <li><a href="https://groups.io/g/jmriusers/join" class="!text-[#554FA0] hover:underline">Join the mailing list</a></li>
+                        <li><a href="/donations.shtml" class="!text-[#554FA0] hover:underline">Make a donation <span class="bg-[#FFD700] !text-[#3c3880] rounded-full px-2 py-0.5 text-xs !font-bold ml-1">Support us</span></a></li>
+                    </ul>
+                </div>
+                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                    <div class="font-semibold text-[#554FA0] text-sm mb-3">&#128296; Develop</div>
+                    <ul class="!list-none !p-0 !m-0 space-y-1.5 text-sm">
+                        <li><a href="/help/en/html/doc/Technical/index.shtml" class="!text-[#554FA0] hover:underline">Technical docs</a></li>
+                        <li><a href="/help/en/html/doc/Technical/getgitcode.shtml" class="!text-[#554FA0] hover:underline">Get the source code</a></li>
+                        <li><a href="https://jmri-developers.groups.io/g/jmri/topics" class="!text-[#554FA0] hover:underline">Developers mailing list</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
 
-        <h2><a href="./community/connections/CommunityConnectionsIndex.shtml#mrslamf">MR SLAM Formatter: Another "JMRI Connections" Application</a></h2>
-        <dl>
-            <dt class="im">
-                <a href="./community/connections/CommunityConnectionsIndex.shtml#mrslamf"><img src="./images/ico-jmri.gif" width="44" height="44" alt="Community Connections"></a>
-            </dt>
-            <dd>
-                Tim Mann has created "Model Railroad Switch List and Manifest Formatter (MR SLAM Formatter)"
-                as an additional way to create custom railroad paperwork from JMRI information.
-                For more info, see our <a href="./community/connections/CommunityConnectionsIndex.shtml#mrslamf">Community Connections page</a>
-                or go directly to
-                <a href="https://mrslamf.com" target="_blank">the program's website</a>
-            </dd>
-        </dl>
+        <!-- RELEASES -->
+        <div class="mb-8">
+            <h2 id="download" class="!text-base !font-semibold !text-[#554FA0] !m-0 !mb-4 !pb-2 !pl-0 !border-b !border-slate-200 !border-t-0 !border-l-0 !border-r-0">Releases</h2>
+            <div class="grid grid-cols-2 gap-3 mb-3">
+                <div class="border-2 border-[#554FA0] rounded-xl p-5">
+                    <div class="flex items-start justify-between mb-2">
+                        <span class="font-bold text-[#554FA0] text-base">JMRI 5.14</span>
+                        <span class="bg-[#554FA0] !text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">Stable</span>
+                    </div>
+                    <p class="!text-slate-500 text-xs !mb-4 leading-relaxed !mt-0">Released December 13, 2025 &middot; Recommended for new users</p>
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <a href="/download/index.shtml#prod-rel" class="bg-[#554FA0] !text-white !font-bold text-sm px-4 py-2 rounded-lg !no-underline">Download 5.14</a>
+                        <a href="releasenotes/jmri5.14.shtml" class="!text-[#554FA0] text-xs hover:underline">Release notes &rarr;</a>
+                    </div>
+                </div>
+                <div class="border border-slate-200 rounded-xl p-5 bg-slate-50">
+                    <div class="flex items-start justify-between mb-2">
+                        <span class="font-bold text-slate-600 text-base">JMRI 5.15.6</span>
+                        <span class="bg-[#778899] !text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">Test</span>
+                    </div>
+                    <p class="!text-slate-500 text-xs !mb-4 leading-relaxed !mt-0">Released April 9, 2026 &middot; Working toward 5.16 production</p>
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <a href="releasenotes/jmri5.15.6.shtml" class="bg-[#778899] !text-white !font-bold text-sm px-4 py-2 rounded-lg !no-underline">Download 5.15.6</a>
+                        <a href="releasenotes/jmri5.15.6.shtml" class="!text-slate-400 text-xs hover:underline">Release notes &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            <details class="border border-slate-200 rounded-xl overflow-hidden">
+                <summary class="px-4 py-3 text-xs !text-slate-500 cursor-pointer hover:bg-slate-50 list-none">&#9658; Legacy releases (for older Java versions)</summary>
+                <div class="p-4 grid grid-cols-3 gap-2 bg-slate-50">
+                    <div class="bg-white rounded-lg p-3 border border-slate-100">
+                        <div class="font-semibold text-slate-700 text-xs mb-1">JMRI 4.26</div>
+                        <div class="!text-slate-400 text-xs mb-2">For Java 8 &middot; Dec 2021</div>
+                        <a href="releasenotes/jmri4.26.shtml" class="!text-[#554FA0] text-xs hover:underline">Release notes &rarr;</a>
+                    </div>
+                    <div class="bg-white rounded-lg p-3 border border-slate-100">
+                        <div class="font-semibold text-slate-700 text-xs mb-1">JMRI 3.10.1</div>
+                        <div class="!text-slate-400 text-xs mb-2">For Java 1.6 &middot; Jan 2015</div>
+                        <a href="releasenotes/jmri3.10.1.shtml" class="!text-[#554FA0] text-xs hover:underline">Release notes &rarr;</a>
+                    </div>
+                    <div class="bg-white rounded-lg p-3 border border-slate-100">
+                        <div class="font-semibold text-slate-700 text-xs mb-1">JMRI 2.14.1</div>
+                        <div class="!text-slate-400 text-xs mb-2">For Java 1.5 &middot; Jul 2012</div>
+                        <a href="releasenotes/jmri2.14.1.shtml" class="!text-[#554FA0] text-xs hover:underline">Release notes &rarr;</a>
+                    </div>
+                </div>
+            </details>
+        </div>
 
-   		<h2><a href="./manual/howtooperations/">New "How To" Explanations for Operations</a></h2>
-		<dl>
-		    <dt class="im">
-			<a href="./manual/howtooperations/"><img src="./images/ico-jmri.gif" width="44" height="44" alt="Operations docs"></a>
-		    </dt>
-		    <dd>
-            There's a <a href="./manual/howtooperations/">new series of introductory "How To" explanations</a> for JMRI Operations.
-            These provide step-by-step instructions for doing the first things needed to get started with Operations.
-		   </dd>
-	    </dl>
+        <!-- NEWS & UPDATES -->
+        <div class="mb-8">
+            <h2 class="!text-base !font-semibold !text-[#554FA0] !m-0 !mb-4 !pb-2 !pl-0 !border-b !border-slate-200 !border-t-0 !border-l-0 !border-r-0">News &amp; Updates</h2>
+            <div class="flex flex-col gap-2">
 
-   		<h2><a href="./community/clinics/">Check Out the "JMRI Clinics" page</a></h2>
-		<dl>
-		    <dt class="im">
-			<a href="./community/clinics/"><img src="./images/ico-jmri.gif" width="44" height="44" alt="JMRI clinics"></a>
-		    </dt>
-		    <dd>
-            Several users have contributed their clinics for our
-			<a href="./community/clinics/">Clinics page</a>.  There are both conventional handout
-			and slides clinics, and also some neat interactive clinics for DecoderPro&reg;
-			and PanelPro&trade;.
-			<p>
-			Some JMRI clinics from past NMRA national and other conventions are also included.
-		   </dd>
-	    </dl>
-
-        <h2><a href="./community/connections/CommunityConnectionsIndex.shtml">Additional Applications with JMRI Connections</a></h2>
-        <dl>
-           <dt class="im">
-           <a href="./community/connections/CommunityConnectionsIndex.shtml"><img src="./images/ico-jmri.gif" width="44" height="44" alt="Community Connections"></a>
-		   </dt>
-           <dd>
-           Hobbyists have created applications that work with JMRI
-           to provide extra capabilities. In addition, some commercial vendors have
-           created applications that work with, add data to, or take data from JMRI.
-           See the <a href="./community/connections/CommunityConnectionsIndex.shtml">
-           community/connections directory</a> for a list and links.
-           New applications can be added at any time!
-           </dd>
-        </dl>
-
-            <h2><a href="help/en/package/jmri/jmrit/withrottle/UserInterface.shtml">Your Smart Phone as a
-                Throttle</a></h2>
-            <dl>
-                <dt class="im">
-                    <a href="help/en/package/jmri/jmrit/withrottle/UserInterface.shtml">
-                        <img src="help/en/package/jmri/jmrit/withrottle/images/EngineDriverScreen.png" width="48" height="80" alt="Android Engine Driver screen">
+                <div class="flex gap-4 items-start p-3 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                    <a href="community/clinics/NMRA2026/index.shtml" class="flex-shrink-0">
+                        <img src="https://www.nmra2026.org/wp-content/uploads/2026/02/d88e70f9-276x300.png" alt="NMRA 2026" class="w-11 h-11 rounded-lg object-cover block">
                     </a>
-                </dt>
-                <dd>
-                    You can use your iPhone, iPad or Android phone as a throttle with JMRI.
-                    <p>
-                    After you <a href="./help/en/package/jmri/jmrit/withrottle/UserInterface.shtml">download</a>
-                    and install a program onto your phone, you can connect it
-                    wirelessly to your computer running JMRI, which in turn will run your layout.
-                    Imagine friends visiting your layout and running trains from their mobile device,
-                    without having to bring throttles.
-                    <p>
-                    For more information, see the
-                    <a href="./help/en/package/jmri/jmrit/withrottle/UserInterface.shtml">feature page</a>.
-                </dd>
-            </dl>
+                    <div>
+                        <div class="font-semibold text-sm mb-1"><a href="community/clinics/NMRA2026/index.shtml" class="!text-[#554FA0] hover:underline">JMRI at NMRA 2026 Convention</a></div>
+                        <div class="text-xs !text-slate-500 leading-relaxed">Multiple JMRI clinics at the NMRA 2026 National Convention in Chattanooga, Tennessee.</div>
+                    </div>
+                </div>
 
-            <h2><a href="/help/en/package/jmri/jmrit/webThrottle/webThrottle.shtml">Run Locos in a
-                Browser</a></h2>
-            <dl>
-                <dt class="im">
-                    <a href="./help/en/package/jmri/jmrit/webThrottle/webThrottle.shtml">
-                        <img src="./help/en/package/jmri/jmrit/webThrottle/images/JMRI_webThrottle-(loco).png" width="80" height="80" alt="InControl Icon">
+                <div class="flex gap-4 items-start p-3 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                    <a href="https://groups.io/g/jmriusers/message/248163" class="flex-shrink-0">
+                        <img src="./images/ico-jmri.gif" alt="JMRI" class="w-11 h-11 rounded-lg object-contain block">
                     </a>
-                </dt>
-                <dd>
-                    You can control your layout directly from your computer, smartphone or tablet, without the need
-                    to download and install any application.
-                    The current web browsers running on these devices are able to manage the resources and features needed to replace physical throttles.
-                    Just start the <a href="./help/en/html/web/index.shtml">JMRI Web Server</a> on your JMRI computer, open http://&lt;your JMRI server&gt;/web/webThrottle.html and enjoy it.
-                    For more information, please visit the
-                    <a href="./help/en/package/jmri/jmrit/webThrottle/webThrottle.shtml">webThrottle - Web control for locos, panels, turnouts and routes</a> page.
-                </dd>
-            </dl>
+                    <div>
+                        <div class="font-semibold text-sm mb-1"><a href="https://groups.io/g/jmriusers/message/248163" class="!text-[#554FA0] hover:underline">New: Timetable Automation System</a></div>
+                        <div class="text-xs !text-slate-500 leading-relaxed">A JMRI-based system by James E. Petts that runs trains on a timetable of your choosing.</div>
+                    </div>
+                </div>
 
+                <div class="flex gap-4 items-start p-3 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                    <a href="https://www.daylightsales.net/product-category/jmri/" class="flex-shrink-0">
+                        <img src="https://www.daylightsales.net/wp-content/uploads/2025/05/JMRI_SP10_Denim_Faded-Blue.jpg" alt="JMRI shirt" class="w-11 h-11 rounded-lg object-cover block">
+                    </a>
+                    <div>
+                        <div class="font-semibold text-sm mb-1"><a href="https://www.daylightsales.net/product-category/jmri/" class="!text-[#554FA0] hover:underline">JMRI Shirts Available!</a></div>
+                        <div class="text-xs !text-slate-500 leading-relaxed">Daylight Sales has three shirt styles with the JMRI logo embroidered.</div>
+                    </div>
+                </div>
 
-            <h2><a href="./install/Raspberry_Pi.shtml">JMRI on Raspberry Pi</a></h2>
-            <dl>
-                <dt class="im">
-                    <a href="./install/Raspberry_Pi.shtml"><img src="./images/ico-jmri.gif" width="44" height="44" alt="Raspberry Pi"></a>
-                </dt>
-                <dd>
-                    The Raspberry Pi is becoming increasingly popular as a small and cheap computer.
-                    JMRI will operate under the Raspbian operating system (Debian version of Linux).
-                    Follow the <a href="./install/Raspberry_Pi.shtml">installation instructions.</a>.
-                </dd>
-            </dl>
+                <div class="flex gap-4 items-start p-3 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                    <a href="./images/JMRI-at-25.pdf" class="flex-shrink-0">
+                        <img src="./images/ico-jmri.gif" alt="JMRI" class="w-11 h-11 rounded-lg object-contain block">
+                    </a>
+                    <div>
+                        <div class="font-semibold text-sm mb-1"><a href="./images/JMRI-at-25.pdf" class="!text-[#554FA0] hover:underline">JMRI at 25 &amp; 10,000 Updates</a></div>
+                        <div class="text-xs !text-slate-500 leading-relaxed">Celebrating 25 years of JMRI and 10,000 contributed pull requests.</div>
+                    </div>
+                </div>
 
+                <div class="flex gap-4 items-start p-3 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                    <a href="./community/connections/CommunityConnectionsIndex.shtml" class="flex-shrink-0">
+                        <img src="./images/ico-jmri.gif" alt="JMRI" class="w-11 h-11 rounded-lg object-contain block">
+                    </a>
+                    <div>
+                        <div class="font-semibold text-sm mb-1"><a href="./community/connections/CommunityConnectionsIndex.shtml" class="!text-[#554FA0] hover:underline">Third-Party Apps &amp; Connections</a></div>
+                        <div class="text-xs !text-slate-500 leading-relaxed">Hobbyists and vendors have created applications that work with JMRI.</div>
+                    </div>
+                </div>
 
-            <h2><a href="help/en/webindex.shtml">Online Help</a></h2>
-            <dl>
-                <dt class="im">
-                    <a href="./download/index.shtml"><img src="./images/ico-jmri.gif" width="44" height="44" alt="JMRI Help System"></a>
-                </dt>
-                <dd>
-                    The JMRI applications have a built-in help system. It has lots of information, including
-                    overviews and window-specific information.  The pages are simple HTML, and users are
-                    encouraged to
-                    <a href="./help/en/html/doc/Technical/Help.shtml">add missing information</a>.
-                    The Help information is available online via either the
-                    <a href="./help/en/webindex.shtml">Index</a> or
-                    <a href="./help/en/webtoc.shtml">Table of Contents</a>.
-                </dd>
-            </dl>
+                <div class="flex gap-4 items-start p-3 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                    <a href="help/en/package/jmri/jmrit/withrottle/UserInterface.shtml" class="flex-shrink-0">
+                        <img src="help/en/package/jmri/jmrit/withrottle/images/EngineDriverScreen.png" alt="WiThrottle" class="w-11 h-11 rounded-lg object-cover block">
+                    </a>
+                    <div>
+                        <div class="font-semibold text-sm mb-1"><a href="help/en/package/jmri/jmrit/withrottle/UserInterface.shtml" class="!text-[#554FA0] hover:underline">Smartphone as a Throttle</a></div>
+                        <div class="text-xs !text-slate-500 leading-relaxed">Use iPhone, iPad or Android as a wireless throttle &mdash; no extra hardware needed.</div>
+                    </div>
+                </div>
 
-            <h2><a href="./xml/XSLT/">Decoder ID pages</a></h2>
-            <dl>
-                <dt class="im"><a href="./xml/XSLT/"><img src="./images/ico-jmri.gif" width="44" height="44" alt="Decoder ID pages"></a></dt>
-                <dd>
-                    Our "<a href="./xml/XSLT/">Decoder ID</a>" pages provide easy access to all sorts of information
-                    about decoders.
-                    They are automatically created from the current DecoderPro definitions.
-                    <p>
-                    Contribute more information to our decoder definitions, and help these pages become even more useful!</p>
-                </dd>
-            </dl>
+                <div class="flex gap-4 items-start p-3 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                    <a href="./help/en/package/jmri/jmrit/webThrottle/webThrottle.shtml" class="flex-shrink-0">
+                        <img src="./help/en/package/jmri/jmrit/webThrottle/images/JMRI_webThrottle-(loco).png" alt="webThrottle" class="w-11 h-11 rounded-lg object-cover block">
+                    </a>
+                    <div>
+                        <div class="font-semibold text-sm mb-1"><a href="./help/en/package/jmri/jmrit/webThrottle/webThrottle.shtml" class="!text-[#554FA0] hover:underline">Run Locos in a Browser</a></div>
+                        <div class="text-xs !text-slate-500 leading-relaxed">Control your layout from any browser &mdash; start JMRI&apos;s web server and go.</div>
+                    </div>
+                </div>
 
-            <h2><a href="/k/Recent.shtml#2010-02-17">KAM Dispute Ends!</a></h2>
-            <dl>
-                <dt class="im">
-                    <a href="./download/index.shtml"><img src="./images/ico-jmri.gif" width="44" height="44" alt="KAM JMRI dispute"></a>
-                </dt>
-                <dd>
-                    JMRI is an informal open-source software group.
-                    We do this for the joy of model railroading, and don't produce anything for profit.
-                    <p>
-                    One of our members has spent four years in the Federal Courts
-                    <a href="/k/summary.shtml">defending our right to continue</a>
-                    against an individual who has attacked us with
-                    bogus patent threats, cybersquatting, copyright infringement and other illegal acts.
+                <div class="flex gap-4 items-start p-3 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                    <a href="./install/Raspberry_Pi.shtml" class="flex-shrink-0">
+                        <img src="./images/ico-jmri.gif" alt="JMRI" class="w-11 h-11 rounded-lg object-contain block">
+                    </a>
+                    <div>
+                        <div class="font-semibold text-sm mb-1"><a href="./install/Raspberry_Pi.shtml" class="!text-[#554FA0] hover:underline">JMRI on Raspberry Pi</a></div>
+                        <div class="text-xs !text-slate-500 leading-relaxed">Run JMRI on a Raspberry Pi under Raspbian &mdash; a cheap, compact layout server.</div>
+                    </div>
+                </div>
 
-                    <p>
-                    We are extremely pleased to announce that this case has been
-                    <a href="/k/Recent.shtml#2010-02-17">settled</a>.
-                    The agreement ends the dispute, and gives everybody involved a way to move forward.
-                    This is a victory for JMRI and open-source software in general.
+                <div class="flex gap-4 items-start p-3 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                    <a href="https://community.oracle.com/docs/DOC-922312" class="flex-shrink-0">
+                        <img src="./images/06_duke_award/2006_dukes_choice_award_120.gif" alt="Duke's Choice Award" class="w-11 h-11 rounded-lg object-contain block">
+                    </a>
+                    <div>
+                        <div class="font-semibold text-sm mb-1"><a href="https://community.oracle.com/docs/DOC-922312" class="!text-[#554FA0] hover:underline">JMRI wins Duke&apos;s Choice Award</a></div>
+                        <div class="text-xs !text-slate-500 leading-relaxed">Sun Microsystems awarded JMRI a 2006 Duke&apos;s Choice Award for community impact.</div>
+                    </div>
+                </div>
 
-                </dd>
-            </dl>
+                <div class="flex gap-4 items-start p-3 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                    <a href="/k/Recent.shtml#2010-02-17" class="flex-shrink-0">
+                        <img src="./images/ico-jmri.gif" alt="JMRI" class="w-11 h-11 rounded-lg object-contain block">
+                    </a>
+                    <div>
+                        <div class="font-semibold text-sm mb-1"><a href="/k/Recent.shtml#2010-02-17" class="!text-[#554FA0] hover:underline">KAM Dispute Settled</a></div>
+                        <div class="text-xs !text-slate-500 leading-relaxed">A 2010 victory for JMRI and open-source software, ending four years of patent litigation.</div>
+                    </div>
+                </div>
 
-            <h2><a href="https://community.oracle.com/docs/DOC-922312">JMRI wins Duke's Choice Award</a></h2>
-            <dl>
-                <dt class="im">
-                    <a href="https://community.oracle.com/docs/DOC-922312"><img src="./images/06_duke_award/2006_dukes_choice_award_120.gif" width="105" height="105" alt="Dukes Choice"></a>
-                </dt>
-                <dd>
-                    <a href="https://www.oracle.com/java/technologies/">Sun Microsystems</a> (since 2010 part
-                    of <a
-                        href="https://www.oracle.com/">Oracle</a>)
-                    has awarded JMRI a
-                    <a href="https://community.oracle.com/docs/DOC-922312">2006 Duke's Choice award</a>.<br>
-                    Also called a "Dukie", this award is given
-                    annually to "some of the most clever, practical, and inspirational Java technology applications on the planet".
-                    The award was presented at the
-                    annual JavaOne conference on May 14th by James Gosling.
-                    <p>
-                    JMRI won for its community, its use of Java technology to empower people all over the world to contribute,
-                    and for the impact it's had.
-                </dd>
-            </dl>
+            </div>
+        </div>
 
-            <h2>Where our visitors live</h2>
-		<!-- Cluster map code -->
-  		<!-- this is JMRI.org; earlier it had been jmri.sf.net, see if it's still updating properly, fine 2019-05-->
-  		<script id="clustrmaps" src="//cdn.clustrmaps.com/map_v2.js?u=6Nhd&d=7lrUgf6WLRPiXnALEuchzS1qu7aRROg9aknhvnFo5Zo"></script>
-
-        </div> <!-- closes .list -->
+        <!-- VISITOR MAP -->
+        <div class="mb-8">
+            <h2 class="!text-base !font-semibold !text-[#554FA0] !m-0 !mb-4 !pb-2 !pl-0 !border-b !border-slate-200 !border-t-0 !border-l-0 !border-r-0">Where Our Visitors Live</h2>
+            <script id="clustrmaps" src="//cdn.clustrmaps.com/map_v2.js?u=6Nhd&d=7lrUgf6WLRPiXnALEuchzS1qu7aRROg9aknhvnFo5Zo"></script>
+        </div>
 
         <!--#include virtual="./Footer.shtml" -->
-	  </div> <!-- closes #mainContent-->
+    </div> <!-- closes #mainContent-->
 
     </div> <!-- closes #mBody-->
   </div> <!-- closes #container -->
